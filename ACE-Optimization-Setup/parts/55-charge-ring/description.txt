@@ -1,0 +1,7 @@
+Charge shot ring.
+
+The charge character (objectinfo 07850190) fires effect 06400213, a PARTICLE whose
+texture is 06500104 inside Res-Tex\spreff.tex. That entry is replaced here with a
+blue ring sprite (128x128 RGBA, RLE, same dimensions and pixel format, fully
+transparent outside the ring), so the charge should read as a small blue ring.
+Applied after the sprite-atlas part (mod folder Z8-).

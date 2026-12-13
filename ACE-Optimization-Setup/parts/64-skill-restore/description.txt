@@ -1,0 +1,7 @@
+Skill/kit effects are EXEMPT from the aggressive effect-disabling and texture
+compression. Narrow set: 0780-0785 gear skills (not shared with other
+characters) + kit/skill items (repair, shield, fuel, fixer, gear-up, decoy,
+traces, training, A_G_fire). Shared generic effects (00000000-3) and the boost
+screen effect (06360800) are NOT restored, so boost/pet effects stay off.
+Known-safe optimizations kept (-50% scale from part 15, chaff part 60, 61/62).
+143 effects. Applied last (ZZZZ-Skill-Restore).

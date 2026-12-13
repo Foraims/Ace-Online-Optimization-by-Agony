@@ -1,0 +1,11 @@
+Map object models: every texture inside the field-map models becomes 8x8
+and keeps its ORIGINAL image format and pixel mode (TGA type/bit depth/descriptor,
+JPEG, PNG mode preserved). From v134 ALL map models are included,
+including city-only models, so city props and battle maps share the same
+consistent low texture quality.
+
+CRITICAL: every modified texture entry is ZERO-PADDED back to its original byte
+length, so each container keeps its exact size, entry offsets and tail. The tail
+carries absolute offsets in 189 containers; changing the layout crashes the client.
+
+1258 containers, 1958 textures, 21 skipped, 0 errors.

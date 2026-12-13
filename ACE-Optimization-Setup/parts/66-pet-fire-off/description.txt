@@ -1,0 +1,7 @@
+P.E.D. pet firing orbs off: objectinfo records 07147795/07147796
+(EFFECT_WEAR_WEAPON_11 of P.E.D., UseWeaponIndex 7047795) have their fire_1
+bodies' '06354700.eff' entries replaced with the inert '00000002.eff' in the
+payload (offsets 376/1024/1672/2320). 184-byte OBJECT records cannot be
+disabled by header count=0, so this targeted payload edit is used. Only the
+P.E.D. pet's two fire orbs are removed; other weapons/pets are unchanged.
+Applied last (ZZZZZ-Pet-Fire-Off). 2 records.

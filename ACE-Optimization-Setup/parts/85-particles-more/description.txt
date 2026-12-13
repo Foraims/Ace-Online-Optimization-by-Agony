@@ -1,0 +1,5 @@
+Standard weapon particles -20% again (emitMass x0.8, emitTime x1.25,
+emitLife/particleLife x0.8) plus plasma head particles 06411820 and its nine
+colour variants: emitTime x2, particleLife x0.5, texture size x0.75. Colours
+and models unchanged. 46 records. Applied last
+(ZZZZZZZZZZZZZZZZZZ-Plasma-Std-Particles).

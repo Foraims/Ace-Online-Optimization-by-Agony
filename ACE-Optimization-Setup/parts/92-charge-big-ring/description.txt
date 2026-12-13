@@ -1,0 +1,3 @@
+Charge pre-ring: 06388100 model is emptied, so the large ring that appears
+for a moment before the ready ring is never drawn. The small ready ring
+(06400213) remains. 1 effect.

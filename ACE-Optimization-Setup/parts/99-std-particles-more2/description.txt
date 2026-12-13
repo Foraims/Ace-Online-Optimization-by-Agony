@@ -1,0 +1,2 @@
+Standard weapon particles -20% more on top of parts 73/77/81: emitMass x0.8,
+emitTime x1.25, emitLife x0.8, particleLife x0.8. 36 records.

@@ -1,0 +1,4 @@
+Plasma trace (06100086): trace segment count 15 -> 3 and half-size 3.0 -> 1.5
+(tail length -80%, thinner), plus the trace delay 0.1 -> 0.05 s shared with part 01.
+This is the old '40-plasma-tail' optimization merged into 42; safe (same fields that
+the earlier packages shipped by default).

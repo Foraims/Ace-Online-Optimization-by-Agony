@@ -1,0 +1,1 @@
+﻿Advanced weapon effects -> plasma for 833 advanced weapon records. Standard weapons are excluded so they keep their normal bullets. Each record is rebuilt the proven way: bullet body = plasma container 06514140 + one particle + one trace, hit effects removed.

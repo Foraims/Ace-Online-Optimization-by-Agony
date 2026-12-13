@@ -1,0 +1,7 @@
+NPC shots, split by the verified targeting fields of effectinfo.inf
+(628 = m_nObjCreateTargetType, 636 = m_nObjMoveTargetType):
+- GUIDED shots (target-locking, 14 records): drawn with the plasma sprite
+  in plasma orange, particle density x0.0.
+- DIRECT shots (instant hit, 340 records): restored to the ORIGINAL effect
+  and then aggressively optimised - particle density x0.1.
+Applied through the _mods folder like the other effect parts.

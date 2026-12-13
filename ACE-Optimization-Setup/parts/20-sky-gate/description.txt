@@ -1,0 +1,33 @@
+Sky warp portals (the mid-air gates used in Rock's Nest and similar maps) look
+like dark smoke / black rectangles in the original data.  Root cause: every one
+of their textures is opaque black (alpha 255 everywhere, 87-100% pure black
+pixels - 06508052/054/056 are 100% black, max RGB = 1) and the three models do
+not use the same material:
+
+  * 06508040.obj - additive quad: the black background adds nothing, so only
+    the faint smoke showed -> the gate was almost invisible.
+  * 06508050.obj - additive puffs, same story.
+  * 06508060.obj - opaque quad: its black texture painted a solid black
+    rectangle over the sky.  A texture-only fix cannot remove that one,
+    because an opaque material ignores alpha.
+
+This part uses the same technique as the "ACE ONLINE Optimizasyon Modu 2025"
+pack:
+
+  * 06508041 gets new artwork on a BLACK background (additive -> only the ring
+    lights up; a bright background would glow as a huge square).  The ring is
+    deliberately thin (4 px core line + 8 px halo, blurred 3 px) and uses a
+    dark teal/cyan palette instead of the original bright blue.
+  * 06508051..06508056, 06508061's sibling puffs become solid black (additive
+    -> completely invisible).
+  * 06508060's MESH is swapped for the ring mesh (the pristine 06508040 mesh,
+    byte-for-byte), so the big opaque quad becomes a ring; 06508061 becomes a
+    matching ring texture on a white background.
+
+Ring geometry and colour are plain constants at the top of
+`tools/sky_gate_rings.py` (RADIUS, CORE_W, GLOW_W, BLUR, RING_GLOW, RING_CORE,
+RING_WHITE_GLOW, RING_WHITE_CORE), so the look can be re-tuned in one step.
+
+Result: crisp glowing rings that are easy to spot from a distance and no black
+rectangles.  VRAM/fill also drops (128/256 px textures become small ones).
+UNINSTALL restores the original containers.

@@ -1,0 +1,4 @@
+Cloud layer removal: all .cld cloud containers are deleted (H18 reference method).
+The sky (.sky) stays untouched - deleting the sky broke ground lighting/crashed in
+5 earlier attempts, while H18 itself ships 0 .cld files and works. Uninstall restores
+the 49 cloud files from originals.

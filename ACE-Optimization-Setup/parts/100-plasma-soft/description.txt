@@ -1,0 +1,4 @@
+Plasma softener: model textures 06514140..149/06514150/06506150 halved (LANCZOS,
+format preserved), so plasma looks softer and uses less fill/memory. Plasma head
+particles (06411820 + 9 colour variants): emitTime x1.25, particleLife x0.7,
+texture size x0.7. 10 effect + 9 model containers.

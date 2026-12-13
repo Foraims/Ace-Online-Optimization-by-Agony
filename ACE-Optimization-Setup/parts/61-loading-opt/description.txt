@@ -1,0 +1,5 @@
+Charge loading: emit mass of 06400209 and 06400210 set to 1 (single particle per emit) and
+the loading sprites 06500051/06500052 faded to 15% alpha. 2 records.
+
+m_fParticleLifeTime and m_fCreateDensity are NOT touched - halving the lifetime crashed the
+client right when the charge ring was about to appear.

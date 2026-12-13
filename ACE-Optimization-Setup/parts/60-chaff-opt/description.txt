@@ -1,0 +1,7 @@
+Deploy Chaffs: the six decoy records (06346100..06346600) keep 50% of their scale.
+6 records.
+
+NOT touched (each of these makes the chaff disappear completely):
+  * 06508080 - the deployment object's scale field
+  * the chaff particle effects 06400578 / 06400167 / 06400168 / 06400169
+So the chaff stays at its vanilla size; a smaller chaff is not achievable on this client.

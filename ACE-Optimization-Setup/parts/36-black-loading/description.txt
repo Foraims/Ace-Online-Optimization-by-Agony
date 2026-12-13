@@ -1,0 +1,4 @@
+Loading / map-transition pictures become black, but the texture DIMENSIONS stay
+exactly as they were (28 textures) - only the pixels are black and RLE packed.
+This avoids the resolution change that the earlier 1x1 version did.
+load.tex: 55.9 MB -> 546206 B. OFF by default (test it separately).

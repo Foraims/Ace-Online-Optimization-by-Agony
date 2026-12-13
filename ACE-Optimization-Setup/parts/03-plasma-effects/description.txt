@@ -1,0 +1,1 @@
+﻿Plasma conversion + texture optimisation. steff.tex (special-effect atlas) is replaced with the compact plasma atlas from the 2021 pack (5.16 MB -> 61 KB) so advanced weapon effects render as plasma with several colours. spreff.tex is stored losslessly RLE-compressed (pixel-identical, 8.83 MB -> 6.35 MB).

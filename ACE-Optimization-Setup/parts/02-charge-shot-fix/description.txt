@@ -1,0 +1,7 @@
+Charge-shot visual fix.
+
+* 06388100.obj : the ring sprite atlas (06388101/102/103) is replaced with a thin blue
+  ring, 128x128 RGBA, same dimensions/format.
+* 06388200.obj : entry 06388201 (the 64x64 smoke/vapour sprite of the charged shot) is
+  replaced with a fully transparent TGA, so the puff that appears when the charged shot
+  is released is not drawn. No effect record is modified - only pixel data.

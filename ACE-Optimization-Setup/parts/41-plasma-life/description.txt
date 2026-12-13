@@ -1,0 +1,3 @@
+Plasma particles: instead of the density (which crashed) the particle LIFE TIME
+(payload offset 48) is halved: 0.60 -> 0.30 s, so far fewer particles are alive
+at the same time. OFF by default - test it separately.

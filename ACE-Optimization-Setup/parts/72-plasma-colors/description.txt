@@ -1,0 +1,11 @@
+Plasma projectile colours distributed like the 2021 'full plasma' pack.
+06514140.obj is duplicated nine times as 06514141..06514149 with a hue shift
+(TGA format/mode preserved, entry length zero-padded). Effect records
+06514141..06514149 point at their own copy, and each of part 04's advanced
+weapon records picks one variant deterministically from a SHA-1 of its key.
+The projectile model/UV/scale is unchanged - only the hue differs.
+The tail is recoloured too: 06100086's exact geometry is copied into nine
+unused TRACE keys, each pointing at a trail texture with a matching hue, and
+each weapon's 06100086.eff reference follows its model variant.
+9 models, 9 effects, 9 trace variants, 142 weapon records. Applied after
+part 04 (ZZZZZZZZZ-Plasma-Colors).

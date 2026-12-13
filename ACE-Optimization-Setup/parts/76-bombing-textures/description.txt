@@ -1,0 +1,4 @@
+Ground Bombing Mode (07800040: 06381000/06381100) and Air Bombardment Mode
+(07800070: 06508100/06508110/06508120/06508130) effect textures are halved
+128x128 -> 64x64. TGA format/mode preserved; entry length zero-padded so the
+container size/tail stay identical. 6 containers. Applied after part 65.

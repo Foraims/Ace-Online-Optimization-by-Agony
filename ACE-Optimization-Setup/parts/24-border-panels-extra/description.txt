@@ -1,0 +1,6 @@
+EXTRA border / backdrop models: the remaining 608 of the 663 models that the
+reference client empties too (part 22 has 87, together the complete reference
+set). Emptying all of them at once is the most likely source of the random
+crashes we have seen (one of them is functionally needed on some maps), so this
+part is now OFF by default. Turn it on only when you specifically want the last
+bit of backdrop gone, and note which map misbehaves.

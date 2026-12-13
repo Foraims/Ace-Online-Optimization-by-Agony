@@ -1,0 +1,2 @@
+Only one charge ring: effect 06400213 emits a single particle. Correct override format,
+create density untouched.

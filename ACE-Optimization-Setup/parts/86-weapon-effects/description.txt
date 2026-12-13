@@ -1,0 +1,3 @@
+Weapon/city effect textures 8x8 (skill set excluded, skill models stay 64x64
+from part 83). Families 0650/0651/0682/0689; no-tail containers written at
+their real small size. 2298 containers (119 tail-preserving).

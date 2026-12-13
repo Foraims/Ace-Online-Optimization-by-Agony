@@ -1,0 +1,6 @@
+Inert character/effect records: the same records the earlier packages left
+inactive (count=0) are marked inert on purpose, but with a VALID record
+header (flags/key2 intact). This removes NPC/character effect chains and
+map effect objects without corrupting the table. Player-shared records and
+all gear/item SKILL effects (0780-0785, 0110*) are excluded. 1132 records.
+Applied last (ZZZ-Inert-Effects).

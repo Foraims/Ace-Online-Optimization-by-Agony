@@ -1,0 +1,7 @@
+Plasma sprite: spreff.tex sprite 06500170 is stored as LOSSLESS RLE (same 64x64
+size, pixels identical). Verified in game: this one does not crash.
+
+NOT included: the particle-density edit. Setting m_fCreateDensity (offset 176) to
+0.2 crashed the client a few seconds AFTER the plasma was fired (the particles
+live for a while), which means the engine uses that value in a way that breaks
+when it is lowered - so it is dropped.

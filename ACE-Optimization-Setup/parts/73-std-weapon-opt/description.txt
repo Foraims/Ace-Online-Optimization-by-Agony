@@ -1,0 +1,7 @@
+Standard weapon effects optimised WITHOUT replacing their look. Bullet/fire
+particles keep their texture, colour, model and trace; only m_nEmitMass is
+halved (min 1), m_fEmitLifeTime x0.6 and m_fParticleLifeTime x0.7.
+Hit bodies are replaced with the inert 00000002.eff, so the impact explosion
+animations/sounds are gone (same idea as H18) while the projectile colour and
+shape stay original. 76 objectinfo + 3 particle records. Applied last
+(ZZZZZZZZZZ-Std-Weapon-Opt).

@@ -1,0 +1,2 @@
+Chaff further reduced: 06508080 scale 1.2, 06508090 scale 0.3/life 2 s,
+six decoys scale 0.5. Particle emitMass is already 0 from part 69. 8 records.

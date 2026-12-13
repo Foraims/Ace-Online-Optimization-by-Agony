@@ -1,0 +1,7 @@
+Charge shot ready ring: single ring (06400213 loop=0, emitMass=1, short life,
+texture size halved); ring model 06388100 scale -50%. Charging effect:
+06388000/06388200 scales -50%, charging/hit particles 06400334/335/216/210/
+209/337/338 reduced (mass 1, life/emitLife 0.3/0.5, texture size 0.75).
+Charge model textures 06387900/88000/88100/88200 halved (128->64, 64->32),
+TGA format/layout/tail preserved. 11 effect, 4 model. Applied after part 64
+(ZZZZZZZZZZZZZZ-Charge-Opt).

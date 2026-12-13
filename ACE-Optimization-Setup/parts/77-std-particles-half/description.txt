@@ -1,0 +1,5 @@
+Standard weapon particles cut by another ~50% on top of part 73:
+m_fEmitTime x2, m_fEmitLifeTime x0.5, m_fParticleLifeTime x0.5,
+m_nEmitMass x0.5 (min 1). Textures, colours, models and traces are
+untouched; m_fCreateDensity is NOT changed (crash risk). 3 records.
+Applied last (ZZZZZZZZZZZZZ-Std-Particles-Half).

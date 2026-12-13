@@ -1,0 +1,3 @@
+Remaining H18 map-object stubs: every 03xxxxx.obj that H18 ships as a
+413-byte stub and our pristine file is larger is replaced with that stub.
+663 files. Applied after parts 26/27; originals kept for uninstall.

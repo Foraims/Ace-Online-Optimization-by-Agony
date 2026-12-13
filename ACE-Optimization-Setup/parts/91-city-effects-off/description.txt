@@ -1,0 +1,3 @@
+All 0682* city-object effects lose their model (m_strObjectFile empty), so
+the low-quality default holograms/glows on city props disappear. Text signs
+were already removed by part 70. 437 effects. Applied after part 86.

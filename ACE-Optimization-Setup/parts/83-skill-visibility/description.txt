@@ -1,0 +1,4 @@
+Skill visibility fix: skill-set 184-B effect models plus GBM/ABM/charge
+containers are re-exported at 64x64 (format/pixel mode/tail preserved).
+Part 78 keeps non-skill gear effects at 8x8; this part makes skills visible
+again. 79 containers. Applied after 78/82.

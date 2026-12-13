@@ -1,0 +1,5 @@
+Map effect particles removed. Same effect families the reference H18 pack touches, but
+implemented SAFELY: only m_nEmitMass (offset 32) is set to 0, which stops emission while
+leaving every other field - in particular m_fCreateDensity (offset 176), which must never
+be lowered or the client crashes seconds later while you walk around the map.
+370 particle records. The charge chain (06387900/06388000/06388100/06388200) is excluded.

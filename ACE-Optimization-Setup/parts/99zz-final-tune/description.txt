@@ -1,0 +1,16 @@
+Final tuning (runs last, overrides every earlier effect mod).
+v153 charge: the big electric ring model (06388100) is emptied - that was the
+crackle after the ring; the charge ring 06400213 now emits exactly ONCE
+(emit window/time 0.10 s) at half skill size; the charging effect 06388000 is
+scaled to 0.325 with its spawner 06400334 thinned out; 06400211/212/216/335
+stay off.
+
+* CHARGE SHOT: the ring particle 06400213 emits again (single ring, normal
+  skill size) and the crackling arc particles 06400211/212 are switched off;
+  the charging effect 06388000 is scaled to 0.35 (was 0.05, invisible).
+* STANDARD WEAPONS: every still active heavy particle of the standard weapon
+  effects (emitMass >= 4) is halved, its lifetime cut by 20% and its sprite
+  size by 25%.
+* PLASMA: head particle emit interval x1.6, sprite sizes x0.75, and the shared
+  plasma sprite in Res-Tex/spreff.tex is rebuilt at 32x32 (was 64x64).
+  The plasma TAIL (TRACE records) is NOT touched - tail lengths stay as they are.

@@ -1,0 +1,4 @@
+Deploy Chaffs extra optimization: chaff particles 06400578/06400167/06400168/
+06400169 have emitMass 3->1, life 1.0->0.5, density 10->2.5; the six decoy
+records keep part 60's -50% scale. Chaff stays visible, particle load drops.
+4 particle + 6 decoy records. Applied last (ZZZZZZ-Chaff).

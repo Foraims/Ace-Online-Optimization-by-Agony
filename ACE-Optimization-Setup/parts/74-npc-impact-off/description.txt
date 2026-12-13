@@ -1,0 +1,6 @@
+NPC projectile impact explosions removed. Every NPC weapon record (075*/079*)
+and every 2025 monster-effect record that was NOT already converted to the
+plasma template has its hit-body effect names replaced with the inert
+00000002.eff. The projectile itself and its flight trail are untouched; only
+the explosion/particle burst when it hits something is gone. 655 objectinfo
+records (1839 hit effects). Applied last (ZZZZZZZZZZZ-NPC-Impact-Off).

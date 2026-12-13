@@ -1,0 +1,6 @@
+NPC optimisation using the reference H18 modpack technique: the NPC sub-object /
+effect bodies (objectinfo keys 030*/031*/032*, e.g. 'Move_Gliding', 'exhaust',
+'hangar' parts) are replaced by 304-byte all-zero stubs, so an NPC spawns without
+its extra effect bodies. This is what removes the FPS hit when many NPCs appear.
+NPC WEAPON FIRE effects are NOT touched - those live in the 07* families and stay
+default (guided missiles stay default, plasma-firing NPCs keep firing plasma).

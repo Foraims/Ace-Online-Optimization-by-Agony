@@ -1,0 +1,3 @@
+Charge ready ring brought back to normal skill size: 06400213 texture
+sizes 30/23/20, single particle (mass=1, loop=0), 06388100 scale 0.45.
+Charging effect itself stays small from part 84. 2 records.

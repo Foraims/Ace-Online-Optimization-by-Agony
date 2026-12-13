@@ -1,0 +1,4 @@
+Leader mark textures back to DEFAULT quality for both nations:
+Brightness of the BCU leader (item 7001320) -> 06506250.obj;
+Brightness of the ANI leader (item 7001330) -> 06506330/06506340.obj.
+Pristine 256x256/128x128 textures; applied after part 51. 3 containers.

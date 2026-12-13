@@ -1,0 +1,3 @@
+City sky textures halved (256-wide TGA -> 128 etc.), same format/pixel mode,
+entry length zero-padded, container/tail unchanged. Applied after 18g/18h
+for the hub city maps. 14 .sky files.

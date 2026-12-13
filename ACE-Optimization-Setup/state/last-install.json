@@ -1,0 +1,76 @@
+﻿{
+    "game":  "C:\\Users\\A\\AppData\\Local\\Suba Games\\ACEonline",
+    "installedAt":  "2026-11-24T01:29:53",
+    "items":  [
+                  {
+                      "rel":  "_mods\\Effect-Optimization-2026",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06388000.obj",
+                      "existed":  true
+                  },
+                  {
+                      "rel":  "Res-Eff\\06388100.obj",
+                      "existed":  true
+                  },
+                  {
+                      "rel":  "Res-Eff\\06388200.obj",
+                      "existed":  true
+                  },
+                  {
+                      "rel":  "Res-Tex\\load.tex",
+                      "existed":  true
+                  },
+                  {
+                      "rel":  "Res-Tex\\spreff.tex",
+                      "existed":  true
+                  },
+                  {
+                      "rel":  "Res-Tex\\steff.tex",
+                      "existed":  true
+                  },
+                  {
+                      "rel":  "_mods\\Plasma-Effects",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "_mods\\Remove-Pet-Projectiles",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06508180.obj\\06508181-12.tga",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06508190.obj\\06508191-12.tga",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06508200.obj\\06508201-12.tga",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06508660.obj\\06508661-12.tga",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06508670.obj\\06508671-12.tga",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06508680.obj\\06508681-12.tga",
+                      "existed":  false
+                  },
+                  {
+                      "rel":  "Res-Eff\\06508690.obj\\06508691-12.tga",
+                      "existed":  false
+                  }
+              ],
+    "modFolders":  [
+                       "Effect-Optimization-2026",
+                       "Plasma-Effects",
+                       "Remove-Pet-Projectiles"
+                   ],
+    "ranArpatcher":  true
+}

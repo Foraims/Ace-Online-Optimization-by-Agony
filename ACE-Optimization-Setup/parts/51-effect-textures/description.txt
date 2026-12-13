@@ -1,0 +1,12 @@
+
+
+Extended to the effect textures actually referenced by characters/effects
+that were still full size: 3347 containers (5100 entry), 242 layout-preserving
+files (tailed) + 3105 entry-override containers. Formats and pixel modes are
+preserved; tails/offsets unchanged.
+
+NOTE (v130): the 85 containers used by the skill/kit set (part 65) were retired
+from this part (54 mod dirs + 31 files); part 65 restores them pristine after 51.
+
+NOTE (v133): the 338 city-effect containers (0682*) were retired too; part 71
+ships them pristine so city props keep their default texture quality.

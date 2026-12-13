@@ -1,0 +1,9 @@
+Deploy Chaffs optimisation v3. The big yellow flare (06508080) is scaled
+3.0 -> 1.5 and the 60-second electric sphere chained after it (06508090) is
+scaled 1.0 -> 0.5 and shortened 60 s -> 5 s. Their 128x128 textures are
+re-encoded at 64x64 (same TGA format/mode, entry length preserved).
+Particles 06400578/06400167/06400168/06400169: emitMass 0 (particle burst
+completely off), emitLife/particleLife 0.2, density 2.0. Chaff stays visible
+through the flare/aura models; per-frame overdraw drops sharply.
+6 effect + 5 textures.
+Applied last (ZZZZZZZ-Chaff-Opt3).

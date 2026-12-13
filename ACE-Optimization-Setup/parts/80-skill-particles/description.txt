@@ -1,0 +1,4 @@
+Skill particle load -20%: every 664-B PARTICLE in the exact skill/kit set
+(GBM/ABM, charging, heals, barriers, etc.) gets emitMass x0.8 (min 1),
+emitTime x1.25, emitLife x0.8, particleLife x0.8. Textures/colours remain.
+27 records. Applied last (ZZZZZZZZZZZZZZZ-Skill-Particles-20).
