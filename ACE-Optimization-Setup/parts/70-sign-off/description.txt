@@ -1,0 +1,8 @@
+City hologram text signs removed. The 184-byte OBJECT effects that draw the
+shop labels (Weapon/Gear/Skill/Parts/Warehouse/Warp shop, Point Shop, Cash
+Shop), the MISSION / MISSION BRIEFING panels, HANGAR, WARP SYSTEM and the
+green ARENA/AKRON sign get an empty m_strObjectFile, so the effect draws no
+model at all. Record size and body layout are unchanged (same safe method as
+part 34b). Country flags are NOT touched. 22 effect records + 31 blanked
+textures (alpha 0, same TGA format/length) in case a map loads the sign model
+directly. Applied last (ZZZZZZZZ-Sign-Off).

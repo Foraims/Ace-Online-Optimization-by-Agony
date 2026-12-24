@@ -1,0 +1,3 @@
+Evasion Up quality restored: effect 06400325 uses nested effect 06379900,
+whose model 06379900.obj had been reduced to 8x8 by part 78. This part ships
+the pristine 128x128 container after part 83/78. Only this one effect.

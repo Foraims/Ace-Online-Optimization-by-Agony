@@ -1,0 +1,4 @@
+City bubble object removed exactly as the 2025 pack does: objectinfo 03179700
+is replaced with a 304-byte all-zero stub (47-effect 'effect' body gone), and
+effect 06515440 gets an empty model. This removes the blue/red/green bubbles on
+the city pedestals/chairs.

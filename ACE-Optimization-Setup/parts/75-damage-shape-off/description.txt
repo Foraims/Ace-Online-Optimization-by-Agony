@@ -1,0 +1,5 @@
+Damage-hit shape removed. 01100050 Shield_hit calls 06345800/06345801/
+06345802; part 64 restored those skill effects after part 01 disabled them.
+This last part blanks their m_strObjectFile, so the 06329500.obj shape is
+never drawn. Record sizes/bodies unchanged. 3 effects.
+Applied last (ZZZZZZZZZZZZ-Damage-Shape-Off).

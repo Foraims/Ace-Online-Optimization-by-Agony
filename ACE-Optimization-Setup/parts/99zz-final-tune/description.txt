@@ -1,0 +1,130 @@
+Final tuning (runs last, overrides every earlier effect mod).
+
+* CHARGE SHOT: all charge records are left to the earlier parts; the ring /
+  glow look comes from containers only (06388000.obj, 06388100.obj textures,
+  spreff.tex 06500104).
+* STANDARD WEAPONS: every still active particle of the standard weapon effects
+  (0640*/0641*, emitMass >= 1) is switched OFF (emitMass = 0) with 0.1 s life
+  and half sprite size - the absolute minimum.
+* PLASMA: the round head particles (06411820 + 9 colour variants) are switched
+  OFF (emitMass = 0); the projectile model effects (06514130, 06506140,
+  06514140..06514150, 06506150) are scaled to 30% and their life (30 s) cut to
+  ~10 s; 06400448 is shortened. The shared plasma sprite 06500170 is 32x32.
+  The plasma TAIL (TRACE 06100086) is NOT touched - tail lengths stay as they are.
+* ATUM NPC: objectinfo record 03090900 (zeroed by part 49) is restored from the
+  pristine table.
+* v160: plasma sprite 06500170 -> 16x16; the nine colour-copy containers
+  06514141..06514149 have their 128x64 texture rebuilt at 8x8 (the base
+  06514140 is already 8x8). The plasma TAIL is still untouched.
+* v160: BRUTE (Atus Beach, character 02064700) - part 97 had zeroed the
+  textures of its effects 06803160/06803170 (black squares); the pristine
+  textures are restored.
+* v162: EVERY monster/NPC effect body that is NOT a fire effect (effects
+  referenced only by 02*/03* objectinfo characters and by nothing else) is
+  switched to zero WITHOUT drawing anything: 184-byte OBJECT -> model name
+  emptied, 664-byte PARTICLE -> emitMass 0.  No black squares (the model is
+  never drawn).
+* v175: NPC FIRE effects are VISIBLE but at the absolute minimum (they were
+  invisible since v162/v163; the player must still notice that an NPC fires):
+  - the set: every effect called by the 02*/03* attack bodies (FireAttack*/
+    PreAttack*/FirAttack*/attact) and by the bullet/fire bodies of the
+    075*/079* NPC bullet characters (player plasma records of part 72
+    excluded), restricted to effects used ONLY by these families, plus their
+    nested .eff child objects (53).  Effects shared with player weapons /
+    items (07*, 01*, 06*, 12* ...) are NOT touched.
+* v178: NPC FIRE bud reworked H18-style (our own bud, H18 assets NOT used):
+  every NPC fire effect shows the SAME larger MAGENTA glowing orb - bright
+  white-hot core, magenta body, fades to black at the rim (additive), clear
+  on every map.  Own texture written as container-entry overrides:
+  Res-Tex/spreff.tex 06500007-12 and Res-Eff/06374300.obj 06374301-12.
+  - 664 PARTICLE: one bright additive sprite (texture 06500007.tga), size 16,
+    emitMass 1, single burst (emitLife 0.05 s), particleLife 0.30 s.
+  - 184 OBJECT: model 06374300.obj, scale 1.0 (was 0.6), colour fades to
+    zero in 0.40 s.
+  - 488 TRACE: halfSize 0.25, 2 trace segments (minimum safe), createTick
+    0.10 s (own texture kept).
+  - 168 SPRITE: size 16.0, texture switched to the same bud orb
+    06500007.tga, colour fades to zero in 0.40 s.
+* v179: the bud texture is downsampled to 8x8 and stored as a lossless RLE
+  TGA (type 10, 32-bit; same radial pattern re-sampled on the 8x8 grid,
+  same alpha rule) - a few hundred bytes instead of 4 KB, same visibility.
+* v179 FIX (crash): 488 TRACE m_nNumberOfTrace is 2 again. v178 had set it
+  to 1; CTraceAni::Tick with 1 plane deletes the plane and then calls
+  m_pEffectPlane[0]->SetEndIndex() on the NULL entry -> the client crashed
+  the moment an NPC fired a trace effect (e.g. the Overhead / Eldorado
+  Metropolis boss). Pristine never uses 1 (min 2).
+* v181: B-Gear BIG BOOM (skill record 07803040) explosion is BACK.  Its
+  main effect 06508090 (184 OBJECT, animated explosion model 06508090.obj,
+  64x64 textures from part 83; used ONLY by 07803040) had been mistaken for
+  chaff by part 89 and squeezed to scale 0.3 / objectAniVel 2.0 (a 105 s
+  slow-motion, invisible).  Restored to pristine (scale 1.0, objAniVel 60).
+  The other two Big Boom effects stay as optimised but visible (06502700
+  scale 0.4 from part 64; 06400215 particle mass 1 from part 80).
+* v184: sky-gate portal ring texture 512x512 -> 128x128 (LANCZOS, RLE
+  TGA; 138.937 B -> ~12 KB, VRAM 1 MB -> 64 KB) - same thin teal ring look.
+  64x64/32x32/8x8 blur the thin ring away, so 128 is the minimum that keeps
+  the appearance.
+* v184 FIX (monster fire dust cloud): v180 had given every B-set 664 particle
+  1.5 s life; where the effect entry's m_bUseCharacterMatrix is 0 the particle
+  does not follow the bullet, so it stayed at the firing point for 1.5 s as a
+  lingering cloud.  664 keys are now persistent only when ALL their refs have
+  m_bUseCharacterMatrix=1 (20 of 110); the other 90 fall back to the 0.30 s
+  muzzle flash.  184/168/488 bullet buds unchanged.
+* v183 FIX (portals/gates): sky-gate portals (Rock Nests' Middle/Top etc.,
+  map object 03094300 'sky_gate') were completely gone.  Part 20's ring art
+  for 06508041 had been replaced by the pristine 512->128 shrink (v164/v165)
+  and final-tune section 9 emptied the 06508040 effect model (0.294 colour
+  additive ring quad).  06508040 is kept pristine (visible again) and
+  06508041-12 is the part 20 ring artwork (thin teal ring on black, 512x512
+  RLE TGA); 06508050 puffs stay black and 06508060 stays off (portal-fix).
+* v183 FIX (player weapons): 74 keys that had leaked into the NPC FIRE set
+  are out again: 39 effects called by the player advanced-weapon projectile
+  records of part 72 (plasma_player) and 35 keys of the standard-weapon
+  effect list (_std_weapon_effects.json).  They return to their pre-v175
+  state; genuine NPC fire set is now 965 keys.
+* v182: Big Boom optimised (it was back but at default size): 06508090
+  scale 1.0 -> 0.5 (same -50% as the other skill 184-objects in part 64);
+  its two 128x128 textures 06508091/06508092 rebuilt at 32x32 (container
+  entry overrides 06508090.obj/06508091-12, 06508092-12); animation speed,
+  colour and blend stay original.
+* v180: NPC bud made much more visible (user: "visible only very close; in
+  H18 the size was fully visible, could be even bigger; particles must stay
+  minimal"):
+  - size: 664/168 sprite 16 -> 32 units; 184 OBJECT 06374300.obj scale
+    1.0 -> 4.0 (H18 bud mesh itself is ~3x10 units).  Particle count
+    unchanged: emitMass 1, single burst.
+  - bullet-body persistence (H18 logic): the effects called by the
+    075*/079* NPC bullet characters' bullet/fire bodies (488 of the 1039
+    keys) are non-fading buds that last as long as the bullet body:
+    184/168 cColorStep = 0 (EffectStop removes them when the body ends),
+    664 single sprite particleLife 1.5 s.  Attack/muzzle effects (the
+    other 551 keys) stay short flashes (0.30 s particle / 0.40 s fade).
+* v177: (superseded by v178) NPC FIRE effects were replaced by the first
+  tiny "bud" template (same 1039 records; old heavy effects zeroed).
+* v176: LOOT DROP objects (items dropped by monsters, CItemData "0120%04d"):
+  - the two shared glow models 06363700 (06341300.obj) and 06363701
+    (06341400.obj) are switched OFF (model name emptied) -> every drop loads
+    and draws only its item model instead of 3 models.
+  - the 17 item model effects 06363800..06365300, 06365700 are scaled to
+    0.30 (part 01 had 0.50).  Item name label + item model stay visible.
+  - their containers already carry 8x8 textures (part 78); sparkle particle
+    06400170 stays off.
+* v163: CHARGE loading effect thinned: 06400334 / 06400335 emitTime up,
+  particleLife down, texture size down; glow texture 06388001 -> 32x32 and
+  dimmer.  The ring art (06388100.obj, 06500104) is NOT touched.
+* v163: DEPLOY CHAFFS further optimised: 06508080 colour dimmed (scale 1.2
+  kept), its textures 06508081..83 -> 16x16 and dimmer, chaff particles
+  smaller/shorter, decoys dimmer and slower.  Decoy scale 0.5 kept.
+* v164 FIX: effects used by 078* skill records are excluded from the standard
+  weapon particle list (06400325 = Evasion Up, 06400404 Healing, 06400576
+  Invisible, 06400577 Silence, 06400579 Purify, 06400585 Invincible, 06400606
+  Scanning + 9 more) - they had been switched OFF (emitMass 0) and the skills
+  vanished.  They are back to their original values.
+* v164: the 20 still-heavy particles of the 93-special / 06-map-eff / 011-eff
+  chains: density x0.3 (min 1), texture size x0.5, particleLife x0.5
+  (emitMass unchanged).
+* v164: the remaining big (>=256px) textures of reachable Res-Eff effect
+  containers (26 containers, 8.5 MB) rebuilt at <=128px, format/pixel mode kept.
+* v167: the Res-Tex UI texture optimisation (v165 PNG re-encoding) is REMOVED
+  completely - it caused client crashes.  This part no longer writes any
+  Res-Tex overrides except the charge sprites 06500104 / 06500170 (sections 4/5).

@@ -1,0 +1,10 @@
+Cloud handling (v187, scoped build).
+
+  * Sky maps keep their clouds: 6007.cld + 6008.cld (Rock's Nest Middle) are rebuilt
+    from the PRISTINE defaults at 128x128 (BOX, straight-alpha, format/TGA descriptor
+    preserved, config entries byte-identical).
+  * Every other .cld (47 files) is deleted exactly as in the previous package, so the
+    non-sky maps stay identical to v184 (clouds gone there, as before).
+Uninstall restores all 49 cloud files from originals.
+
+v187: kept clouds raised 32 -> 128 px.

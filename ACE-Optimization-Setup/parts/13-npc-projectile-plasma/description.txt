@@ -1,0 +1,1 @@
+﻿NPC projectiles (075xxxxx / 079xxxxx) turned into lean plasma: particle count and density cut by 75 percent, trace tail shortened by 50 percent, object scale halved.

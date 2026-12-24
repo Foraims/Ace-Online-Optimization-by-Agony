@@ -1,0 +1,3 @@
+Portal square artifact fix: effect 06508060 (opaque quad) model emptied so no
+square plane is drawn; part 20 sky-gate ring textures re-applied last so later
+parts cannot override them. Bark portal (map object 03094300) uses this chain.

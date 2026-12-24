@@ -1,0 +1,1 @@
+﻿Removes explosions, boost trails, damage circles, markers; reduces standard weapon and skill particles by 50%.

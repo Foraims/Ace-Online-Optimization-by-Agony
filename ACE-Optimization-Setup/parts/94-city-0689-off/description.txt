@@ -1,0 +1,3 @@
+Remaining 0689 city effects removed: every 184-B OBJECT not used by NPC
+shots/skills and not referenced from 03* map objects / 07* weapons gets an
+empty model. This clears the low-quality default city prop effects. 1166 records.

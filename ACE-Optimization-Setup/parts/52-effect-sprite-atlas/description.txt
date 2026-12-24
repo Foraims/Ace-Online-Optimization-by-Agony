@@ -1,0 +1,1 @@
+Effect sprite atlas: 52 sprites of Res-Tex/spreff.tex are replaced with their transparent / minimal versions (the sprites that belong to inactive effect chains).

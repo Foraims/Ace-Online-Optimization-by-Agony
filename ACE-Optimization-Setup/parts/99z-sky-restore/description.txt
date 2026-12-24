@@ -1,0 +1,7 @@
+Sky / border objects (34 models of the maps 3025/3395/3416/3452 chain):
+the map-edge backdrop panels and the high cloud / sky decoration models are
+put back to their original meshes and 256x256 textures.  Empty stubs made
+these panels show up as flat pale rectangles in the sky on some maps
+(Daisy Riverhead); the originals blend into the horizon again.
+
+Originals are the pristine files, so UNINSTALL simply removes this part.

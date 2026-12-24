@@ -1,0 +1,9 @@
+Ground/collision impact effects removed WITHOUT touching objectinfo.
+
+The old part 48 replaced the objectinfo records (01100001, 01100002, 01100003, 01100009,
+01100021, 01100040, 01100060-63, 01100072, 01100084) with 304-byte all-zero stubs. That
+leaves bodyCount = 0, and some client paths index those bodies directly, which is what made
+the game crash the moment a standard shot hit the ground or boost was released.
+
+This part leaves objectinfo completely vanilla and instead sets m_nEmitMass = 0 on the 13
+particle effects those records call, so nothing is emitted - no crash, no effect.

@@ -1,0 +1,5 @@
+Other-player / gear effect textures: all 0630/0631/0632/0633/0634/0637/
+0638/0639 effect containers get 8x8 textures (original format/pixel mode,
+tail/offset preserved). This is the H18-style fix for FPS drops when other
+players appear; charge containers are re-expanded to 64x64 by part 79.
+504 containers (144 tail-preserving).

@@ -1,0 +1,17 @@
+Map object models: every texture inside the field-map models becomes 8x8
+and keeps its ORIGINAL image format and pixel mode (TGA type/bit depth/descriptor,
+JPEG, PNG mode preserved). From v134 ALL map models are included,
+including city-only models, so city props and battle maps share the same
+consistent low texture quality.
+
+v186: this part is back to the v184 content for every model that is not part of
+the sky maps (the v185 global colour fix / overrides were reverted because they
+changed non-sky maps). Only the Nubarke Cave fix stays: the 14 wall/crystal models
+03114200-03115500 rebuilt from pristine (03114900 / 03115400 added) and the
+straight-alpha colour fix for 03138700 / 03186800 (BCU sign, glow).
+
+CRITICAL: every modified texture entry is ZERO-PADDED back to its original byte
+length, so each container keeps its exact size, entry offsets and tail. The tail
+carries absolute offsets in 189 containers; changing the layout crashes the client.
+
+1223 containers, 0 errors.

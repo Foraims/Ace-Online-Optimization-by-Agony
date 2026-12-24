@@ -1,0 +1,1 @@
+Charge smoke / trail sprite: Res-Tex/spreff.tex 06500029 (the texture of charge trail particle 06400216) is made fully transparent.

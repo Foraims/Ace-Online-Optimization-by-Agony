@@ -1,0 +1,12 @@
+Sky optimisation for the sky maps (v187, 128 px build).
+
+  * The 6xxx sky maps (6001 Chaos .. 6017 Mesos Floor: 22 .sky/.sky-n files) are
+    rebuilt from the PRISTINE defaults at 128 px long edge (aspect kept, BOX
+    area-average, straight-alpha per channel, original format / bit depth / TGA
+    descriptor preserved, config/light entries byte-identical, entry names/ids/
+    order the same). 8 tails keep the exact byte layout (zero-pad + tail).
+  * The other 177 .sky files here (plus the 14 city skies in 82-city-sky =
+    191 non-sky files) are the previous package's (v184) files, unchanged.
+  * Clouds (.cld) are not shipped here any more; 18h keeps only 6007/6008.cld.
+
+v187: sky-map images raised 32 -> 128 px (32 px still lost the direction cues).

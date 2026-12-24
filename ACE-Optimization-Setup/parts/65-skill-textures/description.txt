@@ -1,0 +1,4 @@
+Skill/kit effect textures at ORIGINAL quality: the effect model containers
+and sprite containers used by the skill/kit effect set are shipped pristine
+and overwrite part 51's compressed versions. Only the -50% scale (record
+level) remains as optimization for these skills. 85 containers.

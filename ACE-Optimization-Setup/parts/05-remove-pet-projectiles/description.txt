@@ -1,0 +1,1 @@
+﻿Removes the drone/pet projectiles completely: the bullet and fire bodies of the 13 pet weapon records are emptied so no pet projectile is drawn.

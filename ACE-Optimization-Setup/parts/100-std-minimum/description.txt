@@ -1,0 +1,2 @@
+Standard weapon particles at ABSOLUTE MINIMUM: emitMass=0, emitLife/particleLife=0.1,
+emitTime x2, texture size 1.0. Models/colours/traces untouched. 36 records.

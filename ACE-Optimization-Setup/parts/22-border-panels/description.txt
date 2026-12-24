@@ -1,0 +1,9 @@
+Removes the 'the map still goes on' backdrop that is drawn outside
+the playable map limit.
+Exactly like the reference client (ACEonline-Mod-H18-AG): every one
+of the border / backdrop panel models is replaced by an empty
+413-byte stub (no mesh, fully transparent texture), so nothing is
+drawn there any more.
+
+v186: the 11 models that belong to the 6xxx sky maps were moved to
+99zzz-sky-map-defaults (restored geometry + 32x32 textures); 21 files remain.

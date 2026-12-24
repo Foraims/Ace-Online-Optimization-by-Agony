@@ -1,0 +1,10 @@
+Map ground textures: the 16 pages (map00..map15) of every Res-Map\<map>.map
+are rebuilt from the pristine 512x512 JPEGs as 16x16 JPEG (quality 90,
+no chroma subsampling).  The ground keeps its original colours and layout,
+loses only detail - still a ~99% cut in ground-texture memory and fill rate.
+
+Containers that carry a leftover tail keep their exact byte size (the new
+page data is zero-padded), so every stored offset and the tail itself stay
+valid.  Every entry is decoded again before it is written.
+
+Originals travel inside the uninstaller (uback/Res-Map, 89 files).

@@ -1,0 +1,7 @@
+Remaining H18 map-object stubs: every 03xxxxx.obj that H18 ships as a
+413-byte stub and our pristine file is larger is replaced with that stub.
+Applied after parts 26/27; originals kept for uninstall.
+
+v186: the 25 models used by the 6xxx sky maps (GFARK 6004, ATUM-1 6005,
+Rock's Nest 6007/6008/6009) moved to 99zzz-sky-map-defaults (restored geometry
++ 32x32 textures); 616 files remain for the non-sky maps (same as v184).

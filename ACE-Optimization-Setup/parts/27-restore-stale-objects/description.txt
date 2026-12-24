@@ -1,0 +1,9 @@
+Repairs map-object files left behind by OLDER builds of this mod.
+
+Earlier versions of part 26 rewrote some Res-Obj containers with a different (smaller)
+size. Those containers carry tails with absolute offsets, so they must be restored before
+the map can load - otherwise the client crashes while the map is loading.
+
+This part ships the 79 original files that no current part overwrites (67.4 MB), byte for
+byte from the pristine backup. It only ever writes original data, so it cannot make things
+worse; it just heals a stale installation.

@@ -1,0 +1,1 @@
+Loading effect sprites: Res-Tex/spreff.tex 06500051 and 06500052 alpha is faded to ~15 percent (charge loading stars).

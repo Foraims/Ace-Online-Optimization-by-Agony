@@ -1,0 +1,10 @@
+Terrain detail texture: the per-map detail map (*d entry of Res-Map\<map>.tex)
+is rebuilt from the pristine 512x512 image as a 32x32 LOSSLESS RLE TGA
+(32bpp when the source has alpha, otherwise 24bpp).  The minimap picture
+is left untouched.
+
+Containers with a leftover tail keep their exact byte size (zero padding),
+so stored offsets stay valid.  Every rewritten entry is decoded again and
+pixel-compared with the downscaled source before it is accepted.
+
+Originals travel inside the uninstaller (uback/Res-Map).

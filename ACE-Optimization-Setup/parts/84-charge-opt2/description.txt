@@ -1,0 +1,5 @@
+Charge charging effect further halved: 06388000 scale 0.325, 06388100 0.1125,
+06388200 1.25; ring 06400213 mass 1/loop 0 and texture sizes 7.5/5.75/5;
+charging particles 06400334/335/216 reduced (mass 1, life 0.2/0.35).
+Charge impact steam completely removed: hit particles 06400210/209/337/338
+emitMass=0. 11 records. Applied last (ZZZZZZZZZZZZZZZZZ-Charge-Opt2).

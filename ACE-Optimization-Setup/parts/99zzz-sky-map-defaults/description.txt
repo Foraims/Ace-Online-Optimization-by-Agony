@@ -1,0 +1,20 @@
+Sky-map models: original geometry + 8x8 textures (v188).
+
+Only the maps of the 6xxx sky group (Chaos 6001, Dimension Corridor 6002,
+Fantasy Flow 6003, GFARK 6004, ATUM-1/2 6005/6006, Rock's Nest 6007-6009,
+variants 6010-6015, Bark City Skies 6016, Mesos Floor 6017, Coronado 6018)
+are covered. Every model those maps place is rebuilt from the PRISTINE defaults:
+
+  * textures become 8x8 (straight-alpha per-channel LANCZOS, original format /
+    bit depth / TGA descriptor preserved) - the same object quality as every
+    other map; only sky and clouds stay 128 px;
+  * entry data is zero-padded back to its original byte length: container size,
+    entry offsets and tails stay byte-identical to the original files;
+  * the H18 413-byte stubs (22/90), the 99z copies and the 2025-pack (50)
+    overrides for these models are removed so nothing overrides this part.
+
+Models used by non-sky maps are NOT in this part; non-sky content is v184.
+v185 had 8x8, v187 temporarily raised these models to 128; v188 back to 8x8
+(18g sky and 18h clouds remain 128 px).
+
+174 containers, 200 textures resized to 8x8, 0 errors.

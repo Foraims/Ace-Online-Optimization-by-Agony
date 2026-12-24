@@ -1,0 +1,3 @@
+City effect models that the 2025 optimization pack empties: their model
+textures are made alpha=0, so direct-loaded bubbles/glows disappear too.
+197 model containers (0680/0682/0683/0689).

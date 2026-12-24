@@ -1,0 +1,5 @@
+Skill optimisation, made uniform:
+- every skill effect's size is set to 50% of its original (all skills now match)
+- particle count and spread are cut hard (75% + an extra 40% reduction on top)
+- particle texture size is 50%
+- trace effects are also 50%

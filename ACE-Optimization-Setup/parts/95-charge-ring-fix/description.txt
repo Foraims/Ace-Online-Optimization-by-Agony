@@ -1,0 +1,3 @@
+Charge ring fix: small ring 06388100 restored at scale 0.45; big particle
+ring 06400213 emitMass=0; possible big charging models 06388000 scale 0.05
+and 06388200 scale 0.5. Only the single small ready ring should remain. 4.

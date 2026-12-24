@@ -1,0 +1,3 @@
+Brightness of the Leader marks (BCU/ANI) stay at DEFAULT quality. Part 86 had
+compressed 06506250/06506330/06506340 to 8x8; this part restores the pristine
+containers after 86. Only three containers; no further optimization needed.
