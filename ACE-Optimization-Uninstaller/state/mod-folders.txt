@@ -5,7 +5,6 @@ Z3-Impact-Effects-Off
 Z3-Skill-Fix
 Z4-NPC-Projectile-Plasma
 Z8-Charge-Ring
-ZA-NPC-Effects
 ZD-Map-Effects
 ZE-Map-Eff-Obj
 ZF-Plasma-Thin

@@ -1,3 +1,8 @@
 City effect models that the 2025 optimization pack empties: their model
 textures are made alpha=0, so direct-loaded bubbles/glows disappear too.
-197 model containers (0680/0682/0683/0689).
+194 model containers (0680/0682/0683/0689).
+
+v190: 06805780.obj / 06805790.obj / 06805800.obj were removed from this
+list - they are NOT city effects: they belong only to the Barren Land
+monster "Simpler" (objectinfo 02086400, Booster/Creation bodies), and
+emptying them made that monster completely invisible.

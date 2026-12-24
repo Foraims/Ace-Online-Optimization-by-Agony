@@ -1,6 +1,0 @@
-EXPERIMENTAL. Every monster (the 183 model ids from the server spawn tables)
-keeps at most 1 effect per body condition inside objectinfo.inf, so the
-effect / particle load of monsters drops to the minimum while the single
-fire-attack effect (used for GetEffectPos) stays intact.
-182 characters changed, 6543 effect entries removed.
-OFF by default - enable only to test it.
