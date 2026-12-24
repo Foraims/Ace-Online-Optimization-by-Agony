@@ -1,0 +1,20 @@
+Standard weapons: original shot effects replaced by ONE simple, very light,
+colour-matched custom effect (v189).
+
+Every standard-weapon record (76 standard-weapon records + 43 A-Gear/weapon
+item records, e.g. Epperiel, Kronos, Zelus, Rantea, Lancist) now fires a single
+small glowing sprite instead of the original model/particle/trace effects:
+  * one 664 PARTICLE template per colour: emitMass 1, one short burst
+    (emitTime 0.25 / emitLife 0.05), particleLife 0.30 s, texture size 8.0,
+    additive blend, texture = one shared white orb (spreff.tex 06500016,
+    32x32 RLE TGA); m_cStartColor = colour measured from the weapon's original
+    effect model (hue kept, saturation boosted) - Epperiel stays purple.
+  * the objectinfo records point every fire/bullet/pre/reroad body at that
+    colour's template; all other effect slots in those bodies become the inert
+    06400066 particle; hit bodies stay inert (00000002 / 06400066).
+  * on bullet / fire bodies m_bUseCharacterMatrix=1 so the glow follows the
+    shot; sounds and body data are untouched, record sizes are unchanged.
+
+Mod folder runs after every other mod (40 Z prefix). 119 objectinfo records,
+49 template particle records, 1 texture entry. Uninstall restores the original
+tables and spreff.tex from originals/.

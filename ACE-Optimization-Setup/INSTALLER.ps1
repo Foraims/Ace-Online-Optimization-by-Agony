@@ -544,7 +544,7 @@ $safe = $script:SafeParts
 
 # --- kullanici kategorileri (modlar ayni; sadece gruplama) -----------------
 $script:Categories = @(
-    [pscustomobject]@{ Name='Standart weapon optimization'; Prefixes=@('01-','48b-','52-','73-','77-','81-','85-','99-std-','99zz-','100-std-') },
+    [pscustomobject]@{ Name='Standart weapon optimization'; Prefixes=@('01-','48b-','52-','73-','77-','81-','85-','99-std-','99zz-','99zzz-std-','100-std-') },
     [pscustomobject]@{ Name='NPC optimization';             Prefixes=@('13-','30-','33-','49-','50-','74-','78-') },
     [pscustomobject]@{ Name='Skill optimization';           Prefixes=@('15-','60-','62-','63-','64-','65-','67-','68-','69-','75-','76-','79-','80-','83-','87-','89-','93-') },
     [pscustomobject]@{ Name='P.E.D optimization';           Prefixes=@('05-','66-') },

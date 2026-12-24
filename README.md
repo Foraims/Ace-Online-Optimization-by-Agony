@@ -1,6 +1,10 @@
-## The Source of ACE-Optimization-Setup.exe and ACE-Optimization-Uninstaller.exe
+# ACE Optimization Mod
 
-### How to Set Up the Mod?
+A client-side performance mod for **ACE Online**. It keeps the game's original look, balance and gameplay, but makes the client do much less work — lighter effects, smaller textures, simpler models and cleaner map data — so the game runs smoother, especially in combat.
+
+Everything the mod changes can be put back with the included uninstaller.
+
+## How to Set Up the Mod?
 
 1. Go to the **Releases** page of this repository and download `ACE-Optimization-Setup.exe`.
 2. Double-click the downloaded file and wait a moment for the installer to load.
@@ -9,7 +13,7 @@
 
 **Note:** If your game is installed in a different directory than the default one, select the **Portable** option in `ACE-Optimization-Setup.exe` and choose your game directory (the one containing `aceonline.atm`).
 
-### How to Uninstall the Mod?
+## How to Uninstall the Mod?
 
 1. Go to the **Releases** page of this repository and download `ACE-Optimization-Uninstaller.exe`.
 2. Double-click the downloaded file and wait a moment for the uninstaller to load.
@@ -18,16 +22,43 @@
 
 **Note:** If your game is installed in a different directory than the default one, click **Browse** in `ACE-Optimization-Uninstaller.exe` and select your game directory (the one containing `aceonline.atm`).
 
-### How to Set Up Manually?
+## How to Set Up Manually?
 
 1. Go to the **Releases** page of this repository and download `ACE-Optimization-Manual-Install.7z`.
 2. Extract the downloaded archive and follow the instructions provided in its `README.txt` file.
 
-### Open Source and Usage Rights
+## What Does This Mod Do?
 
-This mod is open-source. You are free to use, modify, customize, and configure it according to your needs. Feel free to adapt it to your preferences and make your own changes.
+- **Makes combat effects much lighter.** Skill, weapon, impact, charge and city effects are simplified: particle counts are reduced or switched off, heavy 3D effect models are replaced with tiny sprites, and effect textures are shrunk.
+- **Gives every standard weapon a new, very light shot effect.** Instead of the original heavy models, particles and trails, a standard weapon now fires one small glowing sprite in the colour of its original effect (for example Epperiel stays purple, Kronos teal, Zelus green, Rantea orange). You can still tell at a glance which weapon is firing, but each shot costs almost nothing.
+- **Simplifies NPC and monster attacks.** Enemy fire effects are replaced by one small, uniform "bud" flash, so big fights with many enemies create far fewer particles and models.
+- **Lightens map objects and world textures.** Map objects use tiny 8×8 textures (with their original colours), ground and detail textures are reduced to a few pixels. On sky maps the map objects use 8×8 textures while the skies and clouds stay clear at 128 px.
+- **Cleans up cities and hubs.** Holograms, floating signs, glow objects, bubble objects and other decorative effects are removed or simplified.
+- **Small extra savings.** Loading screens, radar/UI pieces, water and various effect textures are optimised too.
+- **Fully reversible.** The uninstaller restores the original files, including the original game tables and textures.
 
-### Benchmarks and Performance Comparisons
+## How Does It Optimize?
+
+- **Fewer particles:** many effects emit one particle instead of dozens, or none at all, and the remaining ones live for a shorter time.
+- **Smaller pictures instead of big ones:** large textures (256×256, 512×512, 1024×1024) are rebuilt as 8×8, 32×32 or 128×128 versions. The colours and the image format are kept, only the detail is reduced.
+- **A simple effect instead of heavy models:** where an effect used several 3D models, animations and trails, the mod uses one small sprite (the new standard-weapon shot effect is the best example).
+- **Nothing unnecessary is touched:** menus, physics, gameplay logic and sounds are left alone, and files that don't need to change stay exactly as they were.
+- **Formats are preserved:** when a texture has to stay in its original format (TGA, JPEG, PNG), the same format, bit depth and pixel mode are used, so the game reads it exactly as before.
+
+## Known Weaknesses and Limitations
+
+- **Crowded maps were not tested.** We have not measured the mod in very crowded situations (large battles with many players, NPCs and effects at once), so the exact results there are unknown. Even so, in practice the mod still visibly performs better than other optimization mods in crowded fights.
+- **Standard weapon shots look different on purpose.** The original standard-weapon effects are replaced by a simple coloured glow that keeps the original colour; the original shape, model and animation are not kept.
+- **Not every effect in the game is covered.** A few rare, event-specific or mission-specific effects may still use their original (heavier) versions.
+- **Client-side only.** The mod only changes how the game looks and how much work your computer does. It does not change gameplay, stats or server behaviour, and it cannot fix lag caused by your internet connection or the server.
+- **Game updates can overwrite it.** After a major game update, run the installer again (or restore the files with the uninstaller first).
+- **Keep the uninstaller.** It contains the original files needed to restore the game, which is why that package is large.
+
+## Open Source and Usage Rights
+
+This mod is open source under the **MIT License** (see [`LICENSE`](LICENSE)): you are free to use, modify, share and adapt the mod's own scripts, tools and modifications. The original game files included in the uninstaller (only so it can restore the game) belong to their respective rights holders and are **not** covered by that license.
+
+## Benchmarks and Performance Comparisons
 
 Empty map tests:
 <img width="1920" height="1150" alt="ACE_Online_Benchmark_Report" src="https://github.com/user-attachments/assets/851f6ba4-5fec-4bc1-82f2-3ef863c2158c" />
