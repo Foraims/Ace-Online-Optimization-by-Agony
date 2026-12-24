@@ -4,4 +4,8 @@ Applied after parts 26/27; originals kept for uninstall.
 
 v186: the 25 models used by the 6xxx sky maps (GFARK 6004, ATUM-1 6005,
 Rock's Nest 6007/6008/6009) moved to 99zzz-sky-map-defaults (restored geometry
-+ 32x32 textures); 616 files remain for the non-sky maps (same as v184).
++ 32x32 textures); 615 files remain for the non-sky maps.
+
+v193: 03138800 (Daisy Riverhead chain 3025/3395/3416/3452, big vine/tree mesh
+at the pad side) moved to 99z-sky-restore (restored geometry + 8x8 texture);
+its stub drew a big flat pale square in the sky.
