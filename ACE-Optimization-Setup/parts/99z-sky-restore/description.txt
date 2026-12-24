@@ -1,7 +1,13 @@
-Sky / border objects (34 models of the maps 3025/3395/3416/3452 chain):
-the map-edge backdrop panels and the high cloud / sky decoration models are
-put back to their original meshes and 256x256 textures.  Empty stubs made
-these panels show up as flat pale rectangles in the sky on some maps
-(Daisy Riverhead); the originals blend into the horizon again.
+Sky / border objects of the Daisy Riverhead map chain (3025 / 3395 / 3416 / 3452),
+34 models: the map-edge backdrop panels, the high sky decoration models and the
+hanging vine panels (03151200).  Empty stubs made these panels show up as flat pale
+rectangles in the sky (v149); the original meshes are restored here so they blend
+into the horizon again.
 
-Originals are the pristine files, so UNINSTALL simply removes this part.
+v192: all textures are optimised to 8x8 (same method as part 26: straight-alpha
+per-channel LANCZOS, original format / bit depth / TGA descriptor preserved, entry
+data zero-padded to its original length so container size / offsets / tails stay
+identical).  The transparent-black 8x8 override of the 2025 pack for 03151200
+(which painted its 65 panels solid black) and the dead 03138800 stub override are
+removed from part 50.  Originals are the pristine files, so UNINSTALL simply
+removes this part.
