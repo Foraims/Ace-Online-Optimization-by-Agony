@@ -1,24 +1,26 @@
 Standard weapons: original shot effects replaced by ONE simple, very light
-effect taken from an EXISTING standard-weapon effect in the game (v190).
+effect taken from an EXISTING standard weapon of the game (v191).
 
-Base: particle 06420090 (a single bright round light, one of the fire effects
-of the existing standard weapon records 07151645/07151646) with its own 32x32
-glow texture 06500050. The brightness pattern of that texture is recoloured
-to each weapon's colour (measured from the weapon's original effect model;
-hue kept, saturation boosted - Epperiel stays purple). The recoloured 32x32
-RLE TGAs are written over unused spreff.tex entries (no effect referenced
-them and no part overrode them).
+Base: the standard weapon 'Drum' (item 7000030, objectinfo 07000030 -> effect
+06303600, model 06303600.obj: 2.0 KB mesh + 64x32 glow texture). It is the
+lightest of the Drum / Bate / Idle Jin bullet effects (Bate and Idle Jin use
+2.05 KB mesh + 64x64 texture).
 
-  * 40 template 664 PARTICLE records (one per colour group, written over
-    unused effectinfo keys): emitMass 1, emitTime 0.25, emitLife 0.05,
-    particleLife 0.30, texture size 4.0, colorStep 0, tick 0.05, additive
-    ONE/ONE, startColor white (colour is in the texture), zbuffer on.
+  * files/Res-Eff/06399900.obj = clean copy of the Drum model: same mesh, the
+    texture converted to grayscale brightness (same TGA type/depth/descriptor).
+    The original 06303600.obj is NOT touched (Chip, NPC bullets and loot
+    effects also use it).
+  * 40 template 184-B OBJECT records (one per colour group, written over unused
+    effectinfo keys): model 06399900.obj, scale 0.75 (half of Drum's 1.5),
+    objAniVel 0 (static), tick 0.05, colorStep 0, additive ONE/ONE blend,
+    m_cColor = weapon colour (grey texture x colour = exact colour; measured
+    from the weapon's original effect model, hue kept, saturation boosted -
+    Epperiel stays purple).
   * every standard-weapon record (76 standard + 43 A-Gear/item records) points
-    its fire/bullet/pre/reroad bodies at its colour template (type 2) and turns
-    all other effect slots inert (06400066 / 00000002); hit bodies stay inert;
-    bullet/fire slots follow the shot (m_bUseCharacterMatrix=1).
+    its fire/bullet/pre/reroad bodies at its colour template (type 0) and turns
+    all other effect slots inert (06400066 / 00000002); hit bodies stay inert.
   * sounds and body data are untouched, record sizes are unchanged.
 
 Mod folder runs after every other mod (40 Z prefix). 119 objectinfo records,
-40 template particles, 40 texture entries. Uninstall restores the original
-tables and spreff.tex from originals/.
+40 template effect records, 1 new model file (Res-Eff/06399900.obj). Uninstall
+restores the original tables and deletes 06399900.obj.

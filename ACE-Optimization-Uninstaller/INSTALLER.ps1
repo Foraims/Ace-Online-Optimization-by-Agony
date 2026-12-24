@@ -424,7 +424,7 @@ function Do-Uninstall([string]$game) {
 
             $r = $line.Trim()
 
-            if ($r -and -not $restore.ContainsKey($r)) { $restore[$r] = $true; $ek++ }
+            if ($r -and -not $restore.ContainsKey($r)) { $restore[$r] = (Test-Path -LiteralPath (Join-Path $BackupDir $r)); $ek++ }
 
         }
 
