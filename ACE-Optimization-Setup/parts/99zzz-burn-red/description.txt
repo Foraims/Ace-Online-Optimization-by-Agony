@@ -13,15 +13,18 @@ Fix: a 16x16 red ember texture (RGBA, alpha mask) replaces spreff.tex entry
 06500009; every burn record is reduced to the absolute minimum with that
 texture and SRCALPHA/INVSRCALPHA blend (so the red stays red even against the
 bright sky), fading colour:
-  * 06400013 (v196): 1 particle / 0.15 s, 0.9 s life, size 2.5-3.5, gravity 0.4
-  * 06400197 (v196): 1 particle / 0.20 s, 0.8 s life, size 2.5-3.5
-  * 06400153 (v196): 1 particle / 0.15 s, 0.9 s life, size 3.0-4.5, SPHERE r 2.5
-  * 06400152 (v196): 1 particle / 0.18 s, 0.8 s life, size 4.0-6.0, SPHERE r 1.0
-  * 06400775 / 06400918 (v196): same as 06400152 (were invisible 0.01 size)
+  * 06400013 (v202): 1 particle / 0.15 s, 0.5 s life, size 2.0-3.0, no motion
+  * 06400197 (v202): 1 particle / 0.20 s, 0.5 s life, size 2.5-3.5, no motion
+  * 06400153 (v202): 1 particle / 0.15 s, 0.5 s life, size 2.0-3.0, SPHERE r 0.8
+  * 06400152 (v202): 1 particle / 0.20 s, 0.5 s life, size 2.5-3.5, SPHERE r 0.5
+  * 06400775 / 06400918 (v202): same as 06400152 (were invisible 0.01 size)
 v196: the embers were too small / too sparse to notice and (uc=0 in the gear
 records) stayed behind when the ship moved; they are now bigger, denser and
 the companion part 99zzz-burn-follow sets m_bUseCharacterMatrix=1 so they
 follow the moving ship.
+v202: the embers no longer rise (vel 0, gravity 0), they spawn at the effect's
+own position (SPHERE radius 0.8/0.5 instead of 2.5/1.0), fade in 0.25 s
+(colorVel -0.08) and are slightly smaller (2.0-3.0 / 2.5-3.5).
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
 original effectinfo records and spreff texture.
