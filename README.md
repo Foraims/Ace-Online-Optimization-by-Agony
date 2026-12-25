@@ -67,3 +67,17 @@ Empty map tests:
 
 Warp tests:
 <img width="1920" height="1150" alt="ACE_Online_Warp_Time_Report" src="https://github.com/user-attachments/assets/98b854e0-080f-46ec-abdd-71ffd61081e2" />
+
+## Visual comparisons
+
+<img width="1920" height="1080" alt="Video_Compare_9" src="https://github.com/user-attachments/assets/fd0b69e6-260d-4954-9e9c-547f31a0f2b6" />
+<img width="1920" height="1080" alt="Video_Compare_8" src="https://github.com/user-attachments/assets/33667513-3732-4a8f-b7eb-237ca6513506" />
+<img width="1920" height="1080" alt="Video_Compare_7" src="https://github.com/user-attachments/assets/007693de-5a86-4a7b-b4d3-7298a292f791" />
+<img width="1920" height="1080" alt="Video_Compare_6" src="https://github.com/user-attachments/assets/bc744730-4986-4ce4-94be-3a46e167beaf" />
+<img width="1920" height="1080" alt="Video_Compare_5" src="https://github.com/user-attachments/assets/d19ba2ae-8b85-428d-abee-94698fca70f5" />
+<img width="1920" height="1080" alt="Video_Compare_4" src="https://github.com/user-attachments/assets/bba6d278-d6d3-4cd6-966a-f9ad23068a45" />
+<img width="1920" height="1080" alt="Video_Compare_3" src="https://github.com/user-attachments/assets/1a1b97ca-9dd2-4887-8a78-10c3f28484b2" />
+<img width="1920" height="1080" alt="Video_Compare_2" src="https://github.com/user-attachments/assets/2a673690-8e59-4b4a-b205-c4566d3cdfff" />
+<img width="1920" height="1080" alt="Video_Compare_1" src="https://github.com/user-attachments/assets/f553c776-3c8b-43d8-8ead-13b0e87106ad" />
+
+Note:Charge shot optimized differently , its shape changed with a simple shape , charging effect simplified alongside its explode and bullet effects.
