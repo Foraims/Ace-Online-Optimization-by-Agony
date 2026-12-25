@@ -1,0 +1,20 @@
+Low-HP burning / smoke effect restored as a minimal RED ember (v194).
+
+When the gear's HP drops below 15% / 10% / 5% the client activates the Damage1/
+Damage2/Damage3 bodies of the gear records (02000000-02000400).  The visible
+burning smoke was Damage1 -> 06400013 (12 white-ish particles every 1.5 s,
+5 s life, additive, texture 06500009 which the old sprite-atlas part had
+replaced with a black/transparent 16x16 image).  The effect was therefore
+completely invisible.
+
+Fix: a new 16x16 red ember texture (white-free RGBA, alpha mask) replaces the
+spreff.tex entry 06500009; 06400013 is reduced to the absolute minimum:
+1 particle every 0.30 s for 1.0 s, 0.9 s life, size 1.2-1.8, slight upward
+drift, SRCALPHA/INVSRCALPHA blend (so the red stays red even against the bright
+sky), fading colour.  06400197 (Damage3 ember of 02000000) gets the same tiny
+red ember (1 particle every 0.5 s, 0.6 s life).  Everything else (gravity,
+particle count, size, duration) is cut to the minimum; only the red burning
+is left as an indicator.
+
+Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
+original effectinfo records and spreff texture.

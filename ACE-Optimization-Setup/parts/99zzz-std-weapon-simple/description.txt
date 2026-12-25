@@ -1,5 +1,5 @@
 Standard weapons: original shot effects replaced by ONE simple, very light
-effect taken from an EXISTING standard weapon of the game (v193).
+effect taken from an EXISTING standard weapon of the game (v194).
 
 Base: the standard weapon 'Drum' (item 7000030, objectinfo 07000030 -> effect
 06303600, model 06303600.obj: 2.0 KB mesh + 64x32 glow texture). It is the
@@ -7,24 +7,25 @@ lightest of the Drum / Bate / Idle Jin bullet effects (Bate and Idle Jin use
 2.05 KB mesh + 64x64 texture).
 
   * files/Res-Eff/06399900.obj = clean copy of the Drum model: same mesh, the
-    texture converted to grayscale brightness (same TGA type/depth/descriptor).
-    The original 06303600.obj is NOT touched (Chip, NPC bullets and loot
-    effects also use it).
-  * 56 template 184-B OBJECT records (one per distinct tone, written over unused
+    texture converted to a white glow mask (RGB 255, alpha = brightness;
+    TGA RLE 32-bit).  The original 06303600.obj is NOT touched (Chip, NPC
+    bullets and loot effects also use it).
+  * 54 template 184-B OBJECT records (one per distinct tone, written over unused
     effectinfo keys): model 06399900.obj, scale 0.75 (half of Drum's 1.5),
-    objAniVel 0 (static), tick 0.05, colorStep 0, additive ONE/ONE blend,
-    m_cColor = the weapon's ORIGINAL tone: bright-pixel average of its original
-    effect texture x that effect's own m_cColor (v192: no artificial saturation
-    boost any more; very dark tones are only scaled up to a visible brightness
-    with hue/saturation kept - e.g. Epperiel's muted purple matches the game).
+    objAniVel 0 (static), tick 0.05, colorStep 0, ALPHA BLEND
+    (SRCALPHA/INVSRCALPHA: ab=1, src=5, dst=6 - v194: additive ONE/ONE was
+    clipping to white over the bright sky, so every weapon looked white),
+    m_cColor = the weapon's original tone (bright-pixel average x its own
+    m_cColor) with a moderate saturation/brightness boost so the colours are
+    clearly distinguishable (Epperiel purple, Kronos teal, Zelus green ...).
   * the 76 standard-weapon records (070xxxxx): ONLY the 'bullet' body (the
     flying projectile) points its main slot at the colour template (type 0).
     Its 'fire' body and all effect slots of the 43 A-Gear/item records
     (0715xxxx: pre / fire_1 / reroad - shown at the weapon mount) and every
     hit body are inert (06400066 / 00000002): no effect is drawn at the
-    weapon mount, neither while idle nor after firing (v193 fix).
+    weapon mount, neither while idle nor after firing (v193).
   * sounds and body data are untouched, record sizes are unchanged.
 
 Mod folder runs after every other mod (40 Z prefix). 119 objectinfo records,
-56 template effect records, 1 new model file (Res-Eff/06399900.obj). Uninstall
+54 template effect records, 1 new model file (Res-Eff/06399900.obj). Uninstall
 restores the original tables and deletes 06399900.obj.

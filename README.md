@@ -30,7 +30,7 @@ Everything the mod changes can be put back with the included uninstaller.
 ## What Does This Mod Do?
 
 - **Makes combat effects much lighter.** Skill, weapon, impact, charge and city effects are simplified: particle counts are reduced or switched off, heavy 3D effect models are replaced with tiny sprites, and effect textures are shrunk.
-- **Gives every standard weapon a new, very light shot effect.** Instead of the original heavy models, particles and trails, every standard weapon now fires the small glowing shot sprite of the game's own standard weapon "Drum", recoloured to match the tone of the weapon's original effect (for example Epperiel stays muted purple, Kronos teal, Zelus green, Rantea orange). It looks native to the game, you can still tell at a glance which weapon is firing, and each shot costs almost nothing.
+- **Gives every standard weapon a new, very light shot effect.** Instead of the original heavy models, particles and trails, every standard weapon now fires the small glowing shot sprite of the game's own standard weapon "Drum", recoloured to the weapon's own colour (for example Epperiel purple, Kronos teal, Zelus green, Rantea orange) and blended so the colour stays clearly visible against the bright sky. It looks native to the game, you can still tell at a glance which weapon is firing, and each shot costs almost nothing.
 - **Simplifies NPC and monster attacks.** Enemy fire effects are replaced by one small, uniform "bud" flash, so big fights with many enemies create far fewer particles and models.
 - **Lightens map objects and world textures.** Map objects use tiny 8×8 textures (with their original colours), ground and detail textures are reduced to a few pixels. On sky maps the map objects use 8×8 textures while the skies and clouds stay clear at 128 px.
 - **Cleans up cities and hubs.** Holograms, floating signs, glow objects, bubble objects and other decorative effects are removed or simplified.
@@ -48,7 +48,7 @@ Everything the mod changes can be put back with the included uninstaller.
 ## Known Weaknesses and Limitations
 
 - **Crowded maps were not tested.** We have not measured the mod in very crowded situations (large battles with many players, NPCs and effects at once), so the exact results there are unknown. Even so, in practice the mod still visibly performs better than other optimization mods in crowded fights.
-- **Standard weapon shots look different on purpose.** The original standard-weapon effects are replaced by a simple coloured glow that keeps the original colour tone; the original shape, model and animation are not kept.
+- **Standard weapon shots look different on purpose.** The original standard-weapon effects are replaced by a simple coloured glow in the weapon's own colour; the original shape, model and animation are not kept.
 - **Not every effect in the game is covered.** A few rare, event-specific or mission-specific effects may still use their original (heavier) versions.
 - **Client-side only.** The mod only changes how the game looks and how much work your computer does. It does not change gameplay, stats or server behaviour, and it cannot fix lag caused by your internet connection or the server.
 - **Game updates can overwrite it.** After a major game update, run the installer again (or restore the files with the uninstaller first).

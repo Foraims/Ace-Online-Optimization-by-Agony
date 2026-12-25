@@ -5,10 +5,15 @@ hanging vine panels (03151200) and the big vine/tree mesh 03138800 (v193, was a
 these panels show up as flat pale rectangles in the sky (v149); the original
 meshes are restored here so they blend into the horizon again.
 
-v192: all textures are optimised to 8x8 (same method as part 26: alpha-weighted
-per-channel LANCZOS, original format / bit depth / TGA descriptor preserved, entry
-data zero-padded to its original length so container size / offsets / tails stay
-identical).  The transparent-black 8x8 override of the 2025 pack for 03151200
-(which painted its 65 panels solid black) is removed from part 50.
-v193: 03138800 added (8x8) and removed from 90-map-stubs.  Originals are the
-pristine files, so UNINSTALL simply removes this part.
+v192: all textures are optimised to 8x8 (original format / bit depth / TGA
+descriptor preserved, entry data zero-padded to its original length so container
+size / offsets / tails stay identical).  The transparent-black 8x8 override of the
+2025 pack for 03151200 (which painted its 65 panels solid black) is removed from
+part 50.
+v193: 03138800 added (8x8) and removed from 90-map-stubs.
+v194: RGBA textures keep their alpha mask: binary-alpha textures (island panel
+texture, hanging vines, vine/tree mesh) are 32x32 with a block-average + 50%
+threshold alpha (transparent regions stay transparent - the island's hidden
+faces no longer show up as a giant fog-coloured square); RGB is the alpha-
+weighted average of the opaque pixels.  Semi-transparent textures stay 8x8.
+Originals are the pristine files, so UNINSTALL simply removes this part.
