@@ -25,5 +25,15 @@ m_bUseCharacterMatrix (uc, +88) = 0, so CParticle::Tick (ParticleSystem.cpp:
 flying and was only visible when standing still.  objectinfo override
 07811100-560 sets uc = 1 on that slot (the embers/ring now follow the ship).
 
+v197: Heal Target (07811030) and Healing Field (07811040) - both call the same
+particle 06400404, which 99zz-final-tune had restored to pristine (mass 10,
+emitTime 0.03, emitLife 0.5, pLife 5, size 2..6, CIRCLE radius 8, density 1,
+texture 06500050.tga 32x32).  Optimised again:
+  * 06400404-664: emitMass 10 -> 2, emitTime 0.03 -> 0.04, emitLife 0.5 -> 0.4,
+    pLife 5 -> 1.0, size 5/6/2 -> 2.5/3/1 (half), tick 0.01 -> 0.02,
+    createDensity 1 -> 0.5, emitRadius 8 -> 4.
+  * container-entry texture override Res-Tex/spreff.tex/06500050-12:
+    32x32 -> 16x16 RLE TGA (BOX + p99 brightness kept).
+
 Mod folder runs after every other mod (45 Z prefix).  Uninstall
 restores the original effectinfo/objectinfo records and containers (originals/).

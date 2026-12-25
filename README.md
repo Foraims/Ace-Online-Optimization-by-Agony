@@ -31,7 +31,8 @@ Everything the mod changes can be put back with the included uninstaller.
 
 - **Makes combat effects much lighter.** Skill, weapon, impact, charge and city effects are simplified: particle counts are reduced or switched off, heavy 3D effect models are replaced with tiny sprites, and effect textures are shrunk.
 - **Gives every standard weapon a new, very light shot effect.** Instead of the original heavy models, particles and trails, every standard weapon now fires the small glowing shot sprite of the game's own standard weapon "Drum", recoloured to the weapon's own colour (for example Epperiel purple, Kronos teal, Zelus green, Rantea orange) and blended so the colour stays clearly visible against the bright sky. It looks native to the game, you can still tell at a glance which weapon is firing, and each shot costs almost nothing.
-- **Simplifies NPC and monster attacks.** Enemy fire effects are replaced by one small, uniform "bud" flash, so big fights with many enemies create far fewer particles and models.
+- **Turns all advanced weapon effects into a simplified plasma.** Every advanced weapon (plasma) effect is converted to a heavily simplified variation of plasma: the shots keep their plasma look, but with far fewer particles, no heavy models or trails and much smaller textures.
+- **Simplifies NPC and monster attacks.** Enemy fire effects are replaced by one small, uniform magenta "bud" model; the original trails, smoke and projectile effects are removed, so big fights with many enemies create far fewer particles and models.
 - **Lightens map objects and world textures.** Map objects use tiny 8×8 textures (with their original colours), ground and detail textures are reduced to a few pixels. On sky maps the map objects use 8×8 textures while the skies and clouds stay clear at 128 px.
 - **Cleans up cities and hubs.** Holograms, floating signs, glow objects, bubble objects and other decorative effects are removed or simplified.
 - **Small extra savings.** Loading screens, radar/UI pieces, water and various effect textures are optimised too.
@@ -47,6 +48,7 @@ Everything the mod changes can be put back with the included uninstaller.
 
 ## Known Weaknesses and Limitations
 
+- **Areas with many NPCs still lose FPS.** In zones crowded with NPCs the frame rate drops regardless of the mod. This is caused by the NPCs themselves being there (their models, animations and server/AI load), not by their effects; we could not reduce the quality of the NPCs themselves, so the mod does not help there.
 - **Crowded maps were not tested.** We have not measured the mod in very crowded situations (large battles with many players, NPCs and effects at once), so the exact results there are unknown. Even so, in practice the mod still visibly performs better than other optimization mods in crowded fights.
 - **Standard weapon shots look different on purpose.** The original standard-weapon effects are replaced by a simple coloured glow in the weapon's own colour; the original shape, model and animation are not kept.
 - **Not every effect in the game is covered.** A few rare, event-specific or mission-specific effects may still use their original (heavier) versions.
