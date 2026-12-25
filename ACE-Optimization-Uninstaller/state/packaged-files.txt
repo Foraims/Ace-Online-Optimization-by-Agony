@@ -1101,9 +1101,6 @@ Res-Eff\06508140.obj
 Res-Eff\06508150.obj
 Res-Eff\06508160.obj
 Res-Eff\06508170.obj
-Res-Eff\06508180.obj\06508181-12.tga
-Res-Eff\06508190.obj\06508191-12.tga
-Res-Eff\06508200.obj\06508201-12.tga
 Res-Eff\06508220.obj
 Res-Eff\06508230.obj
 Res-Eff\06508250.obj
@@ -1112,10 +1109,6 @@ Res-Eff\06508270.obj
 Res-Eff\06508280.obj
 Res-Eff\06508340.obj
 Res-Eff\06508470.obj
-Res-Eff\06508660.obj\06508661-12.tga
-Res-Eff\06508670.obj\06508671-12.tga
-Res-Eff\06508680.obj\06508681-12.tga
-Res-Eff\06508690.obj\06508691-12.tga
 Res-Eff\06509000.obj
 Res-Eff\06509010.obj
 Res-Eff\06509020.obj

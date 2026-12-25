@@ -1,20 +1,27 @@
-Low-HP burning / smoke effect restored as a minimal RED ember (v194).
+Low-HP burning / smoke effect restored as a minimal RED ember (v194 + v195).
 
-When the gear's HP drops below 15% / 10% / 5% the client activates the Damage1/
-Damage2/Damage3 bodies of the gear records (02000000-02000400).  The visible
-burning smoke was Damage1 -> 06400013 (12 white-ish particles every 1.5 s,
-5 s life, additive, texture 06500009 which the old sprite-atlas part had
-replaced with a black/transparent 16x16 image).  The effect was therefore
-completely invisible.
+When a gear's HP drops below 15% / 10% / 5% the client activates the Damage1 /
+Damage2 / Damage3 bodies of the gear records.  There are two record families:
+  * 02000000-02000400 (monster / old style): Damage1 -> 06400013, Damage3 ->
+    06400197  (fixed in v194)
+  * 10xxxxxx / 12xxxxxx (player gear: GetUnitNum = 10000000 + degree*1000000
+    + (SourceIndex-8000000); also many 02* monsters): Damage2 -> 06400153,
+    Damage3 -> 06400153 + 06400152 x3  (fixed in v195)
 
-Fix: a new 16x16 red ember texture (white-free RGBA, alpha mask) replaces the
-spreff.tex entry 06500009; 06400013 is reduced to the absolute minimum:
-1 particle every 0.30 s for 1.0 s, 0.9 s life, size 1.2-1.8, slight upward
-drift, SRCALPHA/INVSRCALPHA blend (so the red stays red even against the bright
-sky), fading colour.  06400197 (Damage3 ember of 02000000) gets the same tiny
-red ember (1 particle every 0.5 s, 0.6 s life).  Everything else (gravity,
-particle count, size, duration) is cut to the minimum; only the red burning
-is left as an indicator.
+v194 only fixed the first family.  The second family was dead: 99zz-final-tune
+set 06400153 count=0 and 06400152 emitMass=0 with eLife/pLife 0.1 and size
+2.5/5/4 (invisible).
+
+Fix: a 16x16 red ember texture (RGBA, alpha mask) replaces spreff.tex entry
+06500009; every burn record is reduced to the absolute minimum with that
+texture and SRCALPHA/INVSRCALPHA blend (so the red stays red even against the
+bright sky), fading colour:
+  * 06400013 (v194): 1 particle / 0.30 s, 0.9 s life, size 1.2-1.8, gravity 0.4
+  * 06400197 (v194): 1 particle / 0.50 s, 0.6 s life, size 0.8-1.5
+  * 06400153 (v195): 1 particle / 0.40 s, 0.9 s life, size 1.5-2.2, SPHERE r 2.5
+  * 06400152 (v195): 1 particle / 0.50 s, 0.8 s life, size 2.0-3.0, SPHERE r 1.0
+Everything else (particle count, size, duration) is cut to the minimum; only the
+red burning is left as an indicator.
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
 original effectinfo records and spreff texture.

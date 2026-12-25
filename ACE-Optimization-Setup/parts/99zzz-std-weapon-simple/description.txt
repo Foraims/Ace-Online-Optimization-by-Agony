@@ -1,5 +1,5 @@
 Standard weapons: original shot effects replaced by ONE simple, very light
-effect taken from an EXISTING standard weapon of the game (v194).
+effect taken from an EXISTING standard weapon of the game (v194; v195: lighter texture + smaller scale + slower tick).
 
 Base: the standard weapon 'Drum' (item 7000030, objectinfo 07000030 -> effect
 06303600, model 06303600.obj: 2.0 KB mesh + 64x32 glow texture). It is the
@@ -11,8 +11,8 @@ lightest of the Drum / Bate / Idle Jin bullet effects (Bate and Idle Jin use
     TGA RLE 32-bit).  The original 06303600.obj is NOT touched (Chip, NPC
     bullets and loot effects also use it).
   * 54 template 184-B OBJECT records (one per distinct tone, written over unused
-    effectinfo keys): model 06399900.obj, scale 0.75 (half of Drum's 1.5),
-    objAniVel 0 (static), tick 0.05, colorStep 0, ALPHA BLEND
+    effectinfo keys): model 06399900.obj, scale 0.65 (v195; v194: 0.75; Drum 1.5),
+    objAniVel 0 (static), tick 0.10 (v195), colorStep 0, ALPHA BLEND
     (SRCALPHA/INVSRCALPHA: ab=1, src=5, dst=6 - v194: additive ONE/ONE was
     clipping to white over the bright sky, so every weapon looked white),
     m_cColor = the weapon's original tone (bright-pixel average x its own
@@ -29,3 +29,8 @@ lightest of the Drum / Bate / Idle Jin bullet effects (Bate and Idle Jin use
 Mod folder runs after every other mod (40 Z prefix). 119 objectinfo records,
 54 template effect records, 1 new model file (Res-Eff/06399900.obj). Uninstall
 restores the original tables and deletes 06399900.obj.
+
+
+v195: texture 64x32 -> 32x16 RLE (alpha mask, p99 brightness kept), template
+scale 0.75 -> 0.65 (area -25%), tick 0.05 -> 0.10; mesh, colours, blend and
+the 119 objectinfo records unchanged.

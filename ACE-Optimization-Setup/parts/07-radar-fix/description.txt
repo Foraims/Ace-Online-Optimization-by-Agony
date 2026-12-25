@@ -1,1 +1,0 @@
-﻿Removes the particle trails that radar items emit while boosting or flying (7 radar textures blanked).

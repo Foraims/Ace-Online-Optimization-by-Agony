@@ -41,8 +41,9 @@ Final tuning (runs last, overrides every earlier effect mod).
     emitMass 1, single burst (emitLife 0.05 s), particleLife 0.30 s.
   - 184 OBJECT: model 06374300.obj, scale 1.0 (was 0.6), colour fades to
     zero in 0.40 s.
-  - 488 TRACE: halfSize 0.25, 2 trace segments (minimum safe), createTick
-    0.10 s (own texture kept).
+  - 488 TRACE: v195: switched OFF completely (count=0) - no trails ("iz
+    birakma") are drawn for NPC fire effects any more; only the bud remains.
+    (v178-v194 kept a thin 2-segment trace; user asked to remove all trails.)
   - 168 SPRITE: size 16.0, texture switched to the same bud orb
     06500007.tga, colour fades to zero in 0.40 s.
 * v179: the bud texture is downsampled to 8x8 and stored as a lossless RLE

@@ -1,0 +1,21 @@
+M-Gear skills: Invincible, Full Recovery and Scanning optimized again (v195).
+
+The earlier skill optimisation was lost: 99zz-final-tune restored the Invincible
+particle (06400585) and the Scanning particle (06400606) to pristine values,
+Full Recovery (06508240) was never scaled, and all four skill textures were back
+at 128x128 (65.580 B each).  This part (runs last) restores the optimisation:
+
+  * Invincible (07811100 -> 06400585, 664 particle): size 50..60 -> 25..30,
+    emit interval 0.05 -> 0.10 s, tick 0.01 -> 0.05, full brightness colour
+    (keeps it clearly visible at half size), additive, texture 06500166 64x64.
+  * Scanning (07813060 -> 06508180/190/200 184 models, scale 0.5 as before;
+    user_skill 06400606 664 particle): emitMass 10 -> 2, emitTime 0.03 -> 0.04,
+    emitLife 0.5 -> 0.4, pLife 5 -> 1.0, tick 0.02; textures 06508181/191/201
+    64x64.
+  * Full Recovery (07813070 -> 06508240, 184 model): scale 1.0 -> 0.5; texture
+    06508241 64x64.
+
+Textures: 128x128 -> 64x64, TGA RLE 32-bit (same header type/origin as the
+original), brightness compensated so the thin ring/rays stay as bright as
+before.  Mod folder runs after every other mod (45 Z prefix).  Uninstall
+restores the original effectinfo records and containers (originals/).

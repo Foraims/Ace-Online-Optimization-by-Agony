@@ -1,0 +1,25 @@
+NPC firing effects: ONLY the magenta bud remains (v195).
+
+The NPC-only fire effects were already replaced by the bud (99zz-final-tune) and
+the NPC fire traces (488 TRACE) are switched off (count=0).  What was left were
+the effects NPCs SHARE with player weapons (they were excluded from the bud set
+in v183 so player weapons keep their look): smoke sprites at the firing point
+(168 SPRITE 06200008 / 06200004 ...), old projectile models/particles/traces
+(184/664/488) called by the 075*/079* NPC bullet characters' bullet/fire bodies
+and by the 02*/03* attack bodies (FireAttack*/PreAttack*/FirAttack*/attact).
+
+This part leaves those shared effectinfo records untouched (player weapons) and
+edits only the NPC-owned objectinfo records instead: in every bullet/fire body
+of the 075*/079* NPC bullet characters (player plasma records of part 72
+excluded) and every attack body of the 02*/03* monsters, all non-bud effect
+slots are neutralised:
+  * if the body has no visible bud: the first such slot becomes the bud
+    template - 'bullet' bodies: 184 bud 06300600.eff (model 06374300.obj, scale
+    4.0, persistent while the projectile flies); every other body (fire /
+    attack / preattack): 664 bud 06400682.eff (32-unit sprite, 0.30 s flash);
+  * all remaining non-bud slots (and traces) become inert
+    (00000002.eff / 06400066.eff for particle slots).
+Use-character flags, positions, sounds and body names are untouched.  Player
+weapon records (070*/0715*, plasma_player, 078* skills) are not modified.
+Mod folder runs after every other mod (46 Z prefix).  Uninstall restores the
+original objectinfo.
