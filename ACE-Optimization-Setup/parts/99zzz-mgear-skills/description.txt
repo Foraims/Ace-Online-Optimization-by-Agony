@@ -25,13 +25,17 @@ m_bUseCharacterMatrix (uc, +88) = 0, so CParticle::Tick (ParticleSystem.cpp:
 flying and was only visible when standing still.  objectinfo override
 07811100-560 sets uc = 1 on that slot (the embers/ring now follow the ship).
 
-v197: Heal Target (07811030) and Healing Field (07811040) - both call the same
-particle 06400404, which 99zz-final-tune had restored to pristine (mass 10,
+v197/v198: Heal Target (07811030) and Healing Field (07811040) - both call the
+same particle 06400404, which 99zz-final-tune had restored to pristine (mass 10,
 emitTime 0.03, emitLife 0.5, pLife 5, size 2..6, CIRCLE radius 8, density 1,
-texture 06500050.tga 32x32).  Optimised again:
-  * 06400404-664: emitMass 10 -> 2, emitTime 0.03 -> 0.04, emitLife 0.5 -> 0.4,
-    pLife 5 -> 1.0, size 5/6/2 -> 2.5/3/1 (half), tick 0.01 -> 0.02,
-    createDensity 1 -> 0.5, emitRadius 8 -> 4.
+circleForce 0.5 with rotateAngle 0.0349, vel (0,1,0), texture 06500050.tga
+32x32).  Optimised again:
+  * 06400404-664: emitMass 10 -> 6, emitTime 0.03 -> 0.05, emitLife 0.5,
+    pLife 5 -> 0.6, size 5/6/2 -> 2.5/3/1 (half), tick 0.01 -> 0.02,
+    colorVel -0.0137 -> -0.025 (fade 0.41 s), vel (0,1,0) -> (0,0.3,0),
+    circleForce 0.5 -> 0 (v198: no outward spiral - the particles only turn
+    around the vertical axis at their own radius), createDensity 1 -> 0.1,
+    emitRadius 8 -> 1.2.
   * container-entry texture override Res-Tex/spreff.tex/06500050-12:
     32x32 -> 16x16 RLE TGA (BOX + p99 brightness kept).
 
