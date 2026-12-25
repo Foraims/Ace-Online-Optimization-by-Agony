@@ -1,0 +1,9 @@
+Final tuning - NPC / MONSTERS (part of the old 99zz-final-tune, v201).
+
+NPC final settings: every NPC-only fire effect (02*/03* attack bodies and
+075*/079* NPC bullet characters) is turned into the magenta bud - 184 OBJECT
+bud model (06374300.obj, scale 4.0, texture 06374301 4x4) kept, 664/168/488
+templates switched off (count=0); every other NPC-only effect body is zeroed
+(model emptied / emitMass 0); loot drop glow off + item model scale 0.30;
+Brute (02064700) textures restored; ATUM NPC objectinfo 03090900 restored.
+Selected by the 'NPC optimization' category.

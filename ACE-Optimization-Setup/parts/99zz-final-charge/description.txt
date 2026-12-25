@@ -1,0 +1,8 @@
+Final tuning - CHARGE SHOT (part of the old 99zz-final-tune, v201).
+
+Charge shot final settings: the charging particles 06400334/06400335 are
+thinned (longer emit time, shorter life, smaller texture size) and the charge
+art containers 06388000.obj (loading texture 06388001 32x32) and 06388100.obj
+(ring textures 06388101..103) plus the ring sprite spreff 06500104 are rebuilt
+in their optimised form.
+Selected by the 'Charge shot optimization' category.

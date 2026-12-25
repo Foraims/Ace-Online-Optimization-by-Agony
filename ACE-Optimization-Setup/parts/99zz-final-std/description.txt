@@ -1,0 +1,7 @@
+Final tuning - STANDARD WEAPONS (part of the old 99zz-final-tune, v201).
+
+Standard-weapon final settings: the remaining standard weapon effect records
+(particles switched to emitMass 0 / 0.1 s life, traces and shared shot effects
+kept at their optimised state) plus the shared weapon effect containers.
+Runs in the same position as the old final-tune (after 100-std-minimum, before
+99zzz-std-weapon-simple).  Selected by the 'Standard weapon optimization' category.

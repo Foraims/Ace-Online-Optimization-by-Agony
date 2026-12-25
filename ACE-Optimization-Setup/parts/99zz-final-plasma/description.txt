@@ -1,0 +1,9 @@
+Final tuning - ADVANCED WEAPONS / PLASMA (part of the old 99zz-final-tune, v201).
+
+Plasma final settings: the round plasma head particles (06411820 + 9 colour
+variants) are switched OFF (emitMass = 0); the projectile model effects
+(06514130, 06506140, 06514140..06514150, 06506150) are scaled to 30% with a
+shorter life; 06400448 shortened; shared plasma/advanced weapon traces and
+effects restored to their optimised state; plasma colour-copy containers
+06514141..06514149 (8x8 textures) and the shared plasma sprite 06500170 (16x16).
+Selected by the 'Advanced weapon (plasma) optimization' category.

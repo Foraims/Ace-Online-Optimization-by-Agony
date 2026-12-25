@@ -1,0 +1,9 @@
+Final tuning - SKILLS (part of the old 99zz-final-tune, v201).
+
+Skill final settings: the 16 skill particles that the standard-weapon loop
+would zero are restored to pristine (06400325 Evasion Up, 06400404 Healing,
+06400576/577/579, 06400939..944, 06400950, 06401390/1400 ...), the Deploy Chaffs
+chain (01100080/01100081: decoys 06346100..06346600, particles 06400167..169,
+06508080 flare + 16x16 textures, 06508660/06508680/06508690 tailed containers)
+and B-Gear Big Boom (06508090 scale 0.5 + 32x32 textures).
+Selected by the 'Skill optimization' category.

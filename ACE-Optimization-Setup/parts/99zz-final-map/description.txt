@@ -1,0 +1,9 @@
+Final tuning - MAP (part of the old 99zz-final-tune, v201).
+
+Map final settings: the 20 heaviest remaining effect particles (93-special,
+06-map-eff and 011-eff chains) thinned (density x0.3, texture size and life
+x0.5); the large Res-Eff effect textures (>= 256 px containers such as
+06508040, 06804660, 06508780/800) rebuilt at <= 128 px; the sky-gate portal
+ring texture 06508040.obj/06508041 (128x128); the two tailed Res-Eff containers
+06508660.obj / 06508680.obj rebuilt at 128 px (layout/tail preserved).
+Selected by the 'Map optimization' category.
