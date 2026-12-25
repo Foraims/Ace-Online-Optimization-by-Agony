@@ -543,14 +543,19 @@ $parts = @()
 $safe = $script:SafeParts
 
 # --- kullanici kategorileri (modlar ayni; sadece gruplama) -----------------
+# v200: 99zz-final-tune Standart weapon'dan cikti; 99zzz-burn-red/burn-follow
+# ile birlikte yeni 'Final tuning' kategorisinde. 99zzz-mgear-skills -> Skill
+# optimization, 99zzz-npc-bud-only -> NPC optimization, 99zzz-sky-map-defaults
+# -> Map optimization ('99zzz-sky-'). Bos 'Radar optimization' (07-radar-fix
+# v195'te silindi) kaldirildi.
 $script:Categories = @(
-    [pscustomobject]@{ Name='Standart weapon optimization'; Prefixes=@('01-','48b-','52-','73-','77-','81-','85-','99-std-','99zz-','99zzz-std-','100-std-') },
-    [pscustomobject]@{ Name='NPC optimization';             Prefixes=@('13-','33-','49-','50-','74-','78-') },
-    [pscustomobject]@{ Name='Skill optimization';           Prefixes=@('15-','60-','62-','63-','64-','65-','67-','68-','69-','75-','76-','79-','80-','83-','87-','89-','93-') },
+    [pscustomobject]@{ Name='Standart weapon optimization'; Prefixes=@('01-','48b-','52-','73-','77-','81-','85-','99-std-','99zzz-std-','100-std-') },
+    [pscustomobject]@{ Name='NPC optimization';             Prefixes=@('13-','33-','49-','50-','74-','78-','99zzz-npc-') },
+    [pscustomobject]@{ Name='Skill optimization';           Prefixes=@('15-','60-','62-','63-','64-','65-','67-','68-','69-','75-','76-','79-','80-','83-','87-','89-','93-','99zzz-mgear-') },
     [pscustomobject]@{ Name='P.E.D optimization';           Prefixes=@('05-','66-') },
     [pscustomobject]@{ Name='Advanced weapon optimization'; Prefixes=@('02-','03-','04-','39-','41-','42-','51-','55-','72-','84-','86-','88-','92-','95-','100-plasma-') },
-    [pscustomobject]@{ Name='Map optimization';             Prefixes=@('18g-','18h-','19-','20-','22-','23-','24-','26-','27-','32-','34-','34b-','36-','61-','70-','82-','90-','91-','94-','96-','97-','98-','99-portal-','99z-','99zzz-') },
-    [pscustomobject]@{ Name='Radar optimization';           Prefixes=@('07-') }
+    [pscustomobject]@{ Name='Final tuning';                 Prefixes=@('99zz-','99zzz-burn-') },
+    [pscustomobject]@{ Name='Map optimization';             Prefixes=@('18g-','18h-','19-','20-','22-','23-','24-','26-','27-','32-','34-','34b-','36-','61-','70-','82-','90-','91-','94-','96-','97-','98-','99-portal-','99z-','99zzz-sky-') }
 )
 $script:ItemPart = New-Object System.Collections.ArrayList
 # liste GUI gorundukten SONRA doldurulur -> pencere aninda acilir
