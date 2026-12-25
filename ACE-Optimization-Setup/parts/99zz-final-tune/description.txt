@@ -37,18 +37,23 @@ Final tuning (runs last, overrides every earlier effect mod).
   white-hot core, magenta body, fades to black at the rim (additive), clear
   on every map.  Own texture written as container-entry overrides:
   Res-Tex/spreff.tex 06500007-12 and Res-Eff/06374300.obj 06374301-12.
-  - 664 PARTICLE: one bright additive sprite (texture 06500007.tga), size 16,
-    emitMass 1, single burst (emitLife 0.05 s), particleLife 0.30 s.
-  - 184 OBJECT: model 06374300.obj, scale 1.0 (was 0.6), colour fades to
-    zero in 0.40 s.
+  - 664 PARTICLE: v196: switched OFF completely (count=0).  The round sprite
+    bud ("pink round thing" that showed up at the firing point / pre-fire
+    spray before the bud) is gone; only the 184 OBJECT bud model remains.
+  - 184 OBJECT: model 06374300.obj (thin bud mesh, scale 4.0), colour
+    constant (persistent) or fading in 0.40 s - THE bud that remains.
   - 488 TRACE: v195: switched OFF completely (count=0) - no trails ("iz
     birakma") are drawn for NPC fire effects any more; only the bud remains.
     (v178-v194 kept a thin 2-segment trace; user asked to remove all trails.)
-  - 168 SPRITE: size 16.0, texture switched to the same bud orb
-    06500007.tga, colour fades to zero in 0.40 s.
+  - 168 SPRITE: v196: switched OFF completely (count=0) - same reason as 664.
 * v179: the bud texture is downsampled to 8x8 and stored as a lossless RLE
   TGA (type 10, 32-bit; same radial pattern re-sampled on the 8x8 grid,
   same alpha rule) - a few hundred bytes instead of 4 KB, same visibility.
+* v196: the bud texture is downsampled again to 4x4 (78 B RLE TGA: 2x2 bright
+  magenta core, dim magenta edge, transparent corners) - the smallest grid
+  that still reads as a glowing bud on the 184 model (user request).
+  664 and 168 bud templates are switched OFF (count=0); the 184 bud model
+  (06374300.obj) is the only NPC fire visual that remains.
 * v179 FIX (crash): 488 TRACE m_nNumberOfTrace is 2 again. v178 had set it
   to 1; CTraceAni::Tick with 1 plane deletes the plane and then calls
   m_pEffectPlane[0]->SetEndIndex() on the NULL entry -> the client crashed

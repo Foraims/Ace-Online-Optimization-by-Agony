@@ -17,5 +17,13 @@ at 128x128 (65.580 B each).  This part (runs last) restores the optimisation:
 
 Textures: 128x128 -> 64x64, TGA RLE 32-bit (same header type/origin as the
 original), brightness compensated so the thin ring/rays stay as bright as
-before.  Mod folder runs after every other mod (45 Z prefix).  Uninstall
-restores the original effectinfo records and containers (originals/).
+before.
+
+v196: Invincible 06400585 slot in objectinfo 07811100 (charging_end) had
+m_bUseCharacterMatrix (uc, +88) = 0, so CParticle::Tick (ParticleSystem.cpp:
+103) did not carry the particles with the ship: the ring stayed behind while
+flying and was only visible when standing still.  objectinfo override
+07811100-560 sets uc = 1 on that slot (the embers/ring now follow the ship).
+
+Mod folder runs after every other mod (45 Z prefix).  Uninstall
+restores the original effectinfo/objectinfo records and containers (originals/).

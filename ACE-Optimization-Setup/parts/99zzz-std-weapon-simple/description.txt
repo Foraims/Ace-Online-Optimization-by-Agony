@@ -12,7 +12,7 @@ lightest of the Drum / Bate / Idle Jin bullet effects (Bate and Idle Jin use
     bullets and loot effects also use it).
   * 54 template 184-B OBJECT records (one per distinct tone, written over unused
     effectinfo keys): model 06399900.obj, scale 0.65 (v195; v194: 0.75; Drum 1.5),
-    objAniVel 0 (static), tick 0.10 (v195), colorStep 0, ALPHA BLEND
+    objAniVel 0 (static), tick 0.25 (v196), colorStep 0, ALPHA BLEND
     (SRCALPHA/INVSRCALPHA: ab=1, src=5, dst=6 - v194: additive ONE/ONE was
     clipping to white over the bright sky, so every weapon looked white),
     m_cColor = the weapon's original tone (bright-pixel average x its own

@@ -1,0 +1,15 @@
+Low-HP burn embers follow the moving ship (v196).
+
+The Damage2 / Damage3 effect slots of the gear records (10xxxxxx / 12xxxxxx)
+and of the 02*/03* monsters that call the burn effects (06400013, 06400197,
+06400153, 06400152, 06400775, 06400918) have m_bUseCharacterMatrix = 0 in the
+pristine objectinfo.  With uc = 0 CParticle::Tick (ParticleSystem.cpp:103) does
+not move the particles with the character, so every ember stayed at the world
+position where it was spawned and vanished behind the flying ship; only the
+death explosion was visible.  This part sets uc = 1 (+88) on exactly those
+slots (617 objectinfo records) so the embers stay around the ship.
+
+Overrides are built from the effective objectinfo state (all earlier mods
+applied), so the hit-body inerting of 74-npc-impact-off and the NPC bud edits
+of 99zzz-npc-bud-only are preserved.  Mod folder runs after every other mod
+(47 Z prefix).  Uninstall restores the original objectinfo.

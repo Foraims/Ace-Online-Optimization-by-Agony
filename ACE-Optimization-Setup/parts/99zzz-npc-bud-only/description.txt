@@ -1,24 +1,24 @@
-NPC firing effects: ONLY the magenta bud remains (v195).
+NPC firing effects: ONLY the 184 bud model remains (v196).
 
-The NPC-only fire effects were already replaced by the bud (99zz-final-tune) and
-the NPC fire traces (488 TRACE) are switched off (count=0).  What was left were
-the effects NPCs SHARE with player weapons (they were excluded from the bud set
-in v183 so player weapons keep their look): smoke sprites at the firing point
-(168 SPRITE 06200008 / 06200004 ...), old projectile models/particles/traces
-(184/664/488) called by the 075*/079* NPC bullet characters' bullet/fire bodies
-and by the 02*/03* attack bodies (FireAttack*/PreAttack*/FirAttack*/attact).
+The magenta bud is the thin 184 OBJECT mesh (06374300.obj, scale 4.0).  The
+round-sprite bud variants (664 PARTICLE / 168 SPRITE with texture 06500007.tga)
+looked like a pink round ball that appeared at the firing point (and as the
+Seifer's pre-fire spray, 06400682) before the bud itself - they are now switched
+off (count=0 in 99zz-final-tune), together with the 488 traces.
 
-This part leaves those shared effectinfo records untouched (player weapons) and
-edits only the NPC-owned objectinfo records instead: in every bullet/fire body
-of the 075*/079* NPC bullet characters (player plasma records of part 72
-excluded) and every attack body of the 02*/03* monsters, all non-bud effect
-slots are neutralised:
-  * if the body has no visible bud: the first such slot becomes the bud
-    template - 'bullet' bodies: 184 bud 06300600.eff (model 06374300.obj, scale
-    4.0, persistent while the projectile flies); every other body (fire /
-    attack / preattack): 664 bud 06400682.eff (32-unit sprite, 0.30 s flash);
-  * all remaining non-bud slots (and traces) become inert
-    (00000002.eff / 06400066.eff for particle slots).
+This part leaves the shared effectinfo records untouched (player weapons) and
+edits only the NPC-owned objectinfo records: every bullet/fire body of the
+075*/079* NPC bullet characters (player plasma records of part 72 excluded) and
+every attack body of the 02*/03* monsters:
+  * 'bullet' bodies: slots that referenced a 664/168 bud now point at the 184
+    bud model 06300600.eff (type 0) - the projectile still shows the bud; other
+    non-bud slots become inert; if the body had no visible bud at all, the
+    first non-bud slot becomes 06300600.eff;
+  * every other body (fire / fire_1 / attack / attact / FireAttack / PreAttack):
+    664/168 bud slots and all non-bud slots become inert (00000002.eff /
+    06400066.eff for particle slots) - the round bud, the shared smoke (168
+    sprites) and the shared projectile effects at the firing point are removed;
+    184 bud slots stay.
 Use-character flags, positions, sounds and body names are untouched.  Player
 weapon records (070*/0715*, plasma_player, 078* skills) are not modified.
 Mod folder runs after every other mod (46 Z prefix).  Uninstall restores the
