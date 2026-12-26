@@ -1,59 +1,56 @@
-Low-HP burning / smoke effect restored as a minimal RED ember (v194 + v195 + v196).
+Low-HP burning effect: back to the ORIGINAL look, optimised (v206).
 
 When a gear's HP drops below 15% / 10% / 5% the client activates the Damage1 /
-Damage2 / Damage3 bodies of the gear records:
-  * 02000000-02000400 (monster / old style): Damage1 -> 06400013, Damage3 ->
-    06400197
-  * 10xxxxxx / 12xxxxxx (player gear: GetUnitNum = 10000000 + degree*1000000
-    + (SourceIndex-8000000); also many 02* monsters): Damage2 -> 06400153,
-    Damage3 -> 06400153 + 06400152 x3 (a few 12xxxxxx records use 06400775 /
-    06400918 instead of 06400152)
+Damage2 / Damage3 bodies:
+  * 02000000-02000400 (old style monsters): Damage1 -> 06400013 (spark burst),
+    Damage3 -> 06400153 (smoke) / 06400197 (red glow)
+  * 10xxxxxx / 12xxxxxx (player gear): Damage2 -> 06400153 (smoke),
+    Damage3 -> 06400153 + 06400152 x3 (red-orange fire).  12050400/12051400/
+    12052400/12053400 use 06400775 x3 instead of 06400152; two 12xxxxxx
+    records use 06400918.
 
-Fix: a 16x16 red ember texture (RGBA, alpha mask) replaces spreff.tex entry
-06500009; every burn record is reduced to the absolute minimum with that
-texture and SRCALPHA/INVSRCALPHA blend (so the red stays red even against the
-bright sky), fading colour:
-  CURRENT (v205):
-  * 06400013 (02* Damage1): 1 particle / 0.05 s, 0.5 s life, size 2.0-3.0, POINT
-  * 06400197 (02* Damage3): 1 particle / 0.08 s, 0.5 s life, size 2.0-3.0, POINT
-  * 06400153 (Damage2)    : 1 particle / 0.05 s, 0.5 s life, size 2.0-3.0, SPHERE r 1.5
-  * 06400152 (Damage3)    : 1 particle / 0.08 s, 0.5 s life, size 2.5-3.5, SPHERE r 1.0
-  * 06400775 / 06400918 (Damage3 variants): same as 06400152
-  colourVel -0.05 / -0.06 (fade 0.40 / 0.33 s), tick 0.01, no motion (vel 0,
-  gravity 0, dir 0, density 0), loop=1 (continuous emission like the original).
-  No companion part: the burn slots keep the PRISTINE m_bUseCharacterMatrix=0
-  of the original effects (particles stay where they were emitted - no
-  tracking jitter; a red trail behind a moving ship / a cloud when standing).
-  The original 06400153/06400152 used emitTime 0.03/0.10 s, size 10-15/8-10,
-  SPHERE r 2.5/1.0, colourVel -0.024/-0.039 (fade 0.83/0.51 s) - same rhythm,
-  optimised size/count/fade.
-v196-v204 history: v196 added a companion part 99zzz-burn-follow (uc=1, follow
-the moving ship), v202 removed the upward motion and tightened radius/fade,
-v203 lowered tick 0.05 -> 0.01, v204 made the sparks smaller and more numerous.
-uc=1 still snapped the particles to the ship once per particle tick (jitter),
-so v205 removes that part and returns to the original uc=0 behaviour.
-v202: the embers no longer rise (vel 0, gravity 0), they spawn at the effect's
-own position (SPHERE radius 0.8/0.5 instead of 2.5/1.0), fade in 0.25 s
-(colorVel -0.08) and are slightly smaller (2.0-3.0 / 2.5-3.5).
-v203: tick 0.05 -> 0.01. With m_bUseCharacterMatrix=1 the particle is snapped
-to the ship's matrix only when the particle system ticks; at 20 Hz the ember
-slid back between ticks and jumped forward on each tick (visible jitter).
-At 100 Hz it follows the ship every frame.
-v204: the embers looked piecemeal (a few isolated 2.5-3.5 unit balls along the
-ship).  Now each emitter releases 2 smaller sparks (1.2-2.0 / 1.4-2.2) every
-0.06/0.07 s with SPHERE radius 1.0/0.8 and fade 0.29 s (colorVel -0.07):
-about 9-10 overlapping embers per emitter that blend with the neighbouring
-emitters into a continuous flickering red burning band.
-v205: the 99zzz-burn-follow part (uc=1, "particles follow the ship") is REMOVED
-again: the original burn effects use uc=0 (m_bUseCharacterMatrix = 0), the
-particles stay in world space where they were emitted.  uc=1 snapped the
-particles to the ship's matrix only once per particle-system tick, which showed
-up as a jitter/tremble while flying (worse with many small particles).  The
-embers now follow the ORIGINAL structure: uc=0, continuous emission (loop=1,
-emitTime 0.05 / 0.08 s) -> a red ember trail behind a moving ship / a cloud
-around a stationary one, no tracking jitter at all.  Size 2.0-3.0 / 2.5-3.5,
-fade 0.40 / 0.33 s (colorVel -0.05 / -0.06), SPHERE radius 1.5 / 1.0 (original:
-10-15 / 8-10 units, fade 0.83 / 0.51 s, emitTime 0.03 / 0.10, radius 2.5 / 1.0).
+v194-v205 had replaced the original smoke/fire with a small red ember
+(texture 06500009, alpha blend), so the look no longer matched the original.
+v206 restores the ORIGINAL textures, blend states and emitter layout (all
+records are built from the pristine payload) and only makes them lighter:
+
+  06400153  smoke  06500025.tga (gray smoke, 64->32 RLE), blend SRCCOLOR /
+            INVSRCOLOR (src 3 / dst 4), SPHERE r 2.5, size RANDOM 8..12
+            (orig 10..15), emit every 0.10 s (orig 0.03), pLife 1.0,
+            colorVel -0.036 (fade 0.56 s, orig 0.83), tick 0.02 (orig 0.01),
+            density 6, loop 1  =>  ~5.6 live puffs per emitter (orig ~28).
+  06400152  fire   06500049.tga (red-orange fire, 64->32 RLE), additive
+            (2/2 ONE/ONE), SPHERE r 1.0, size RANDOM 6.4..8.0 (orig 8..10),
+            emit every 0.20 s (orig 0.10), colorVel -0.05 (fade 0.40 s,
+            orig 0.51), tick 0.02  =>  ~2 live puffs per slot (orig ~5).
+  06400775  Damage3 variant of the four 12xxxxxx records above: same timing
+            and size as 06400152, keeps its pristine blend ONE/INVSRCCOLOR
+            (src 2 / dst 4).  Its pristine texture 06500185.tga (green smoke)
+            is blacked out by 52-effect-sprite-atlas and is still used by the
+            live 03130600 effect 06400664 (a big green cloud every 9 s), so it
+            is NOT re-enabled; 06400775 uses 06500049.tga (fire) instead.
+  06400918  Damage3 variant (two 12xxxxxx records): keeps 06500335.tga (green
+            glow, 64->32 RLE), additive 2/2, same timing/size as 06400152.
+  06400013  02* Damage1: 06500009.tga (original 16x16 dark-red ember, RLE),
+            additive 2/2, POINT, one burst (loop 0): emitMass 12 -> 4,
+            colorVel -0.04 (fade 0.50 s, orig 0.65), tick 0.02, pLife 1.0;
+            velocity (0,0.9,0), gravity 1.4, density 30, size 2.0 unchanged.
+  06400197  02* Damage3: 06500066.tga (red glow, 64->32 RLE), additive 2/2,
+            POINT, size 4.0 (orig 5.0), emit every 0.12 s (orig 0.03),
+            colorVel -0.05 (fade 0.40 s, orig 0.51), tick 0.02, density 6
+            =>  ~3.3 live puffs (orig ~17).
+
+Texture overrides (container entries in Res-Tex/spreff.tex, pristine source,
+64x64 -> 32x32 BOX, brightness p99 compensated, 32-bit RLE TGA type 10):
+  06500025-12, 06500049-12, 06500066-12, 06500335-12 (64->32)
+  06500009-12 (16x16, RLE only; restores the original ember that
+  52-effect-sprite-atlas had blacked out)
+  06500185-12 is NOT overridden (see 06400775).
+
+The burn slots keep the PRISTINE m_bUseCharacterMatrix = 0 (world space
+particles, no tracking jitter - same as the original).  Original: ~43 live
+particles per set (28 smoke + 15 fire); v206: ~11.6 (5.6 + 6), with 4x fewer
+texels per particle.
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
-original effectinfo records and spreff texture.
+original effectinfo records and spreff textures.
