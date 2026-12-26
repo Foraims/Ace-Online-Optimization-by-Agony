@@ -1,54 +1,56 @@
-Low-HP burning effect: back to the ORIGINAL look, optimised (v206 + v207).
+Low-HP burning effect: original textures/blends, red fire only (v209).
 
 When a gear's HP drops below 15% / 10% / 5% the client activates the Damage1 /
 Damage2 / Damage3 bodies:
   * 02000000-02000400 (old style monsters): Damage1 -> 06400013 (spark burst),
-    Damage3 -> 06400153 (smoke) / 06400197 (red glow)
-  * 10xxxxxx / 12xxxxxx (player gear): Damage2 -> 06400153 (smoke),
-    Damage3 -> 06400153 + 06400152 x3 (red-orange fire).  12050400/12051400/
-    12052400/12053400 use 06400775 x3 instead of 06400152; two 12xxxxxx
-    records use 06400918.
+    Damage3 -> 06400197 (red glow)
+  * 10xxxxxx / 12xxxxxx (player gear): Damage2 -> (smoke, now inert),
+    Damage3 -> 06400153 (smoke, now inert) + 06400152 x3 (red-orange fire).
+    12050400/12051400/12052400/12053400 use 06400775 x3 instead of 06400152;
+    two 12xxxxxx records use 06400918.
 
-v194-v205 had replaced the original smoke/fire with a small red ember
-(texture 06500009, alpha blend), so the look no longer matched the original.
-v206 restores the ORIGINAL textures, blend states and emitter layout (all
-records are built from the pristine payload) and only makes them lighter.
-v207 fixes the continuity while flying: the burn slots use
-m_bUseCharacterMatrix = 0 (world space), so with the ship at speed v the
-distance between two puffs is v * emitTime.  v206 had raised emitTime to
-0.10 / 0.20 s (orig 0.03 / 0.10) and shortened the fade, so at speed the
-puffs no longer overlapped and the trail blinked ("appears and disappears").
-v207 put the EMISSION RHYTHM back to the original cadence (smoke 0.03 s,
-fire 0.10 s).  v208 answers the next feedback ("when HP is a bit above the
-red threshold the smoke is very black ... HP has to drop very low for red to
-appear ... the red is little ... increase the red without weight, optimise
-further especially the black"):
+History: v194-v205 replaced the original smoke/fire with a small red ember;
+v206 restored the original textures/blends and optimised them; v207 restored
+the original emission cadence (continuous trail while flying); v208 moved the
+gear Damage3 body from BODYCON_DAMAGE3 (0x8000) to BODYCON_DAMAGE2 (0x4000)
+in 468 gear records (07*/08*/10*/12*) so the red fire starts at HP <10%
+together with the smoke (state 2), not only below 5%.
 
-  * RED STARTS EARLIER (objectinfo): the client switches bodies by HP state
-    (ShuttleChild.cpp:16589 CheckDamageBodyCondition: state 2 = HP 5-10%
-    turns on DAMAGE1+DAMAGE2, state 3 = HP <5% also DAMAGE3).  Bodies are
-    mapped by their cond mask (CharacterInfo.cpp:1414, last one wins).  v208
-    changes the cond mask of the gear Damage3 body (smoke + 3 fire) from
-    BODYCON_DAMAGE3 (0x8000) to BODYCON_DAMAGE2 (0x4000) in 468 gear records
-    (07*/08*/10*/12*).  The Damage3 body now takes the place of the
-    smoke-only Damage2 body: red fire appears at HP <10% together with the
-    smoke and never runs alone-without-red; below 5% nothing changes.
-    Record sizes/bodies untouched (only the 8-byte cond field).
-  * MORE RED, LESS WEIGHT: fire size back to the original 8..10, emit every
-    0.07 s, fade 0.40 s -> ~4.8-5.7 live per slot (3 slots); smoke size
-    7..10, fade 0.333 s, ~8-10 live per emitter (1 emitter instead of up to
-    2).  Net effect weight is ~35% below v207 with ~2.2-2.7x more red.
+v209 (user: "remove the black smoke completely, lighten the red a bit more;
+when the ship is dead - explodes and falls to the ground - no smoke/burn
+effect should ever be visible, only while alive"):
 
-  06400153  smoke  06500025.tga (gray smoke, 64->32 RLE), blend SRCCOLOR /
-            INVSRCOLOR (src 3 / dst 4), SPHERE r 2.5, size RANDOM 7..10
-            (orig 10..15), emit every 0.03 s (orig 0.03), pLife 0.4,
-            colorVel -0.06 (fade 0.333 s, orig 0.83), tick 0.01 (orig 0.01),
-            density 6, loop 1  =>  ~8-10 live puffs per emitter (orig ~28),
-            spacing v * 0.03 = original -> continuous smoke trail.
+  * BLACK SMOKE REMOVED COMPLETELY: effect record 06400153 (gray smoke,
+    06500025.tga) is shipped as an INERT override (override header count = 0,
+    same proven mechanism as 63-inert-effects): the client does not load it,
+    so every Damage2/Damage3 slot that used 06400153 (player gear 07/08/10/12
+    and the 02* old monsters) emits no smoke at all.
+  * RED LIGHTENED A BIT (06400152 / 06400775 / 06400918): emitTime
+    0.07 -> 0.085, size RANDOM 8..10 -> 7..9 (ts (3.6,4.5,9.0), sizeMin 7.0),
+    colorVel -0.05 -> -0.052 (fade 0.385 s), pLife 0.5, tick 0.01.
+    Live per slot ~5.7 -> ~4.5 (-21%), covered area ~0.79 -> total red ~0.6x.
+    Same 3 fire slots, additive 2/2 blend (06400775 keeps ONE/INVSRCCOLOR).
+  * 06400013 (02* Damage1) and 06400197 (02* Damage3) unchanged from v208.
+  * BURN WHILE DEAD IS NOT DATA-CONTROLLABLE: the client itself re-enables
+    the Damage body conditions on a dead ship - ShuttleChild.cpp:12100-12111
+    (on DEAD: DAMAGE1/2 FALSE, DAMAGE3 TRUE) but ShuttleChild.cpp:8654-8665
+    (state _FALLEN, wreck touches ground: DAMAGE1/2/3 TRUE + DEAD) and
+    ShuttleChild.cpp:16589-16660 CheckDamageBodyCondition (HP=0 -> state 3 ->
+    DAMAGE1/2/3 TRUE).  The Damage bits are also the ONLY low-HP signal
+    available to data files.  The only alive-only bits (BOOSTER1-5, LANDED,
+    LANDING, TAKEOFF) all already have bodies in every one of the 468 gear
+    records (engine flames etc.), and the body map keeps only the last body
+    per cond mask (CharacterInfo.cpp:1414), so re-keying the fire to a
+    booster bit would replace the engine visuals.  Result: with v209 the red
+    fire is visible while alive (HP <10%) and the dead wreck only starts
+    burning when it lands (same as v208); a client-side change is needed to
+    stop that completely (see KB TUR 249).
+
+  06400153  smoke  INERT (count = 0) - black/gray smoke completely removed.
   06400152  fire   06500049.tga (red-orange fire, 64->32 RLE), additive
-            (2/2 ONE/ONE), SPHERE r 1.0, size RANDOM 8..10 (orig 8..10),
-            emit every 0.07 s (orig 0.10), colorVel -0.05 (fade 0.40 s,
-            orig 0.51), tick 0.01  =>  ~4.8-5.7 live per slot.
+            (2/2 ONE/ONE), SPHERE r 1.0, size RANDOM 7..9 (orig 8..10),
+            emit every 0.085 s (orig 0.10), colorVel -0.052 (fade 0.385 s,
+            orig 0.51), tick 0.01, pLife 0.5  =>  ~4.5 live per slot.
   06400775  Damage3 variant of the four 12xxxxxx records above: same timing
             and size as 06400152, keeps its pristine blend ONE/INVSRCCOLOR
             (src 2 / dst 4).  Its pristine texture 06500185.tga (green smoke)
@@ -75,8 +77,7 @@ Texture overrides (container entries in Res-Tex/spreff.tex, pristine source,
 
 The burn slots keep the PRISTINE m_bUseCharacterMatrix = 0 (world space
 particles, no tracking jitter - same as the original).  Original: ~43 live
-particles per set (28 smoke + 15 fire); v208: ~15 (1 smoke emitter ~9 + 3x
-fire ~14) at smaller size and 4x fewer texels per particle.
+particles per set (28 smoke + 15 fire); v209: ~13 (3x fire ~4.5) - no smoke.
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
 original effectinfo/objectinfo records and spreff textures.
