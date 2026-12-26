@@ -25,6 +25,10 @@ follow the moving ship.
 v202: the embers no longer rise (vel 0, gravity 0), they spawn at the effect's
 own position (SPHERE radius 0.8/0.5 instead of 2.5/1.0), fade in 0.25 s
 (colorVel -0.08) and are slightly smaller (2.0-3.0 / 2.5-3.5).
+v203: tick 0.05 -> 0.01. With m_bUseCharacterMatrix=1 the particle is snapped
+to the ship's matrix only when the particle system ticks; at 20 Hz the ember
+slid back between ticks and jumped forward on each tick (visible jitter).
+At 100 Hz it follows the ship every frame.
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
 original effectinfo records and spreff texture.
