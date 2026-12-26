@@ -29,6 +29,11 @@ v203: tick 0.05 -> 0.01. With m_bUseCharacterMatrix=1 the particle is snapped
 to the ship's matrix only when the particle system ticks; at 20 Hz the ember
 slid back between ticks and jumped forward on each tick (visible jitter).
 At 100 Hz it follows the ship every frame.
+v204: the embers looked piecemeal (a few isolated 2.5-3.5 unit balls along the
+ship).  Now each emitter releases 2 smaller sparks (1.2-2.0 / 1.4-2.2) every
+0.06/0.07 s with SPHERE radius 1.0/0.8 and fade 0.29 s (colorVel -0.07):
+about 9-10 overlapping embers per emitter that blend with the neighbouring
+emitters into a continuous flickering red burning band.
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
 original effectinfo records and spreff texture.
