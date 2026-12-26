@@ -551,7 +551,7 @@ $safe = $script:SafeParts
 $script:Categories = @(
     [pscustomobject]@{ Name='Map optimization';                     Prefixes=@('18g-','18h-','19-','20-','22-','23-','24-','26-','27-','32-','34-','34b-','36-','90-','99-portal-','99z-','99zzz-sky-','99zz-final-map') },
     [pscustomobject]@{ Name='City / hub optimization';               Prefixes=@('70-','82-','91-','94-','96-','97-','98-') },
-    [pscustomobject]@{ Name='Skill optimization';                    Prefixes=@('15-','64-','65-','80-','83-','87-','89-','99zzz-mgear-','99zz-final-skill') },
+    [pscustomobject]@{ Name='Skill optimization';                    Prefixes=@('15-','64-','65-','80-','83-','87-','89-','99zzz-kit-','99zzz-mgear-','99zz-final-skill') },
     [pscustomobject]@{ Name='Charge shot optimization';              Prefixes=@('55-','61-','79-','84-','95-','99zz-final-charge') },
     [pscustomobject]@{ Name='Standard weapon optimization';          Prefixes=@('73-','100-std-','99zzz-std-','99zz-final-std') },
     [pscustomobject]@{ Name='Advanced weapon (plasma) optimization'; Prefixes=@('03-','42-','72-','99zz-final-plasma') },

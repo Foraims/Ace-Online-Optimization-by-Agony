@@ -1,4 +1,4 @@
-Low-HP burning effect: back to the ORIGINAL look, optimised (v206).
+Low-HP burning effect: back to the ORIGINAL look, optimised (v206 + v207).
 
 When a gear's HP drops below 15% / 10% / 5% the client activates the Damage1 /
 Damage2 / Damage3 bodies:
@@ -12,17 +12,24 @@ Damage2 / Damage3 bodies:
 v194-v205 had replaced the original smoke/fire with a small red ember
 (texture 06500009, alpha blend), so the look no longer matched the original.
 v206 restores the ORIGINAL textures, blend states and emitter layout (all
-records are built from the pristine payload) and only makes them lighter:
+records are built from the pristine payload) and only makes them lighter.
+v207 fixes the continuity while flying: the burn slots use
+m_bUseCharacterMatrix = 0 (world space), so with the ship at speed v the
+distance between two puffs is v * emitTime.  v206 had raised emitTime to
+0.10 / 0.20 s (orig 0.03 / 0.10) and shortened the fade, so at speed the
+puffs no longer overlapped and the trail blinked ("appears and disappears").
+v207 puts the EMISSION RHYTHM back to the original cadence:
 
   06400153  smoke  06500025.tga (gray smoke, 64->32 RLE), blend SRCCOLOR /
             INVSRCOLOR (src 3 / dst 4), SPHERE r 2.5, size RANDOM 8..12
-            (orig 10..15), emit every 0.10 s (orig 0.03), pLife 1.0,
-            colorVel -0.036 (fade 0.56 s, orig 0.83), tick 0.02 (orig 0.01),
-            density 6, loop 1  =>  ~5.6 live puffs per emitter (orig ~28).
+            (orig 10..15), emit every 0.03 s (orig 0.03), pLife 0.5,
+            colorVel -0.05 (fade 0.40 s, orig 0.83), tick 0.01 (orig 0.01),
+            density 6, loop 1  =>  ~13 live puffs per emitter (orig ~28),
+            spacing v * 0.03 = original -> continuous smoke trail.
   06400152  fire   06500049.tga (red-orange fire, 64->32 RLE), additive
             (2/2 ONE/ONE), SPHERE r 1.0, size RANDOM 6.4..8.0 (orig 8..10),
-            emit every 0.20 s (orig 0.10), colorVel -0.05 (fade 0.40 s,
-            orig 0.51), tick 0.02  =>  ~2 live puffs per slot (orig ~5).
+            emit every 0.10 s (orig 0.10), colorVel -0.06 (fade 0.333 s,
+            orig 0.51), tick 0.01  =>  ~3.3 live puffs per slot (orig ~5).
   06400775  Damage3 variant of the four 12xxxxxx records above: same timing
             and size as 06400152, keeps its pristine blend ONE/INVSRCCOLOR
             (src 2 / dst 4).  Its pristine texture 06500185.tga (green smoke)
@@ -36,9 +43,9 @@ records are built from the pristine payload) and only makes them lighter:
             colorVel -0.04 (fade 0.50 s, orig 0.65), tick 0.02, pLife 1.0;
             velocity (0,0.9,0), gravity 1.4, density 30, size 2.0 unchanged.
   06400197  02* Damage3: 06500066.tga (red glow, 64->32 RLE), additive 2/2,
-            POINT, size 4.0 (orig 5.0), emit every 0.12 s (orig 0.03),
-            colorVel -0.05 (fade 0.40 s, orig 0.51), tick 0.02, density 6
-            =>  ~3.3 live puffs (orig ~17).
+            POINT, size 4.0 (orig 5.0), emit every 0.04 s (orig 0.03),
+            colorVel -0.055 (fade 0.364 s, orig 0.51), tick 0.01, density 6
+            =>  ~9 live puffs (orig ~17).
 
 Texture overrides (container entries in Res-Tex/spreff.tex, pristine source,
 64x64 -> 32x32 BOX, brightness p99 compensated, 32-bit RLE TGA type 10):
@@ -49,8 +56,8 @@ Texture overrides (container entries in Res-Tex/spreff.tex, pristine source,
 
 The burn slots keep the PRISTINE m_bUseCharacterMatrix = 0 (world space
 particles, no tracking jitter - same as the original).  Original: ~43 live
-particles per set (28 smoke + 15 fire); v206: ~11.6 (5.6 + 6), with 4x fewer
-texels per particle.
+particles per set (28 smoke + 15 fire); v207: ~20 (13 + 10) at 0.8x size and
+4x fewer texels per particle.
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
 original effectinfo records and spreff textures.

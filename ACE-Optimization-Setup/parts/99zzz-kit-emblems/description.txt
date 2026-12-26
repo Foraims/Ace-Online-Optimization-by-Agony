@@ -1,0 +1,23 @@
+Kit effect visuals back to the default look (optimised) - v207.
+
+Item-use kit effects (Shield kit / Energy kit / repair kits) show a small
+emblem or ring model above/around the ship when the item is used.  Parts
+78-player-effects (0630-0639 family) and 86-weapon-effects (0651 family)
+had shrunk their textures to 8x8 blocks during the blanket 8x8 pass, so the
+kit effects looked like a cheap modded version instead of the original art.
+
+This part restores the kit visuals from the pristine containers:
+  06513320.obj  Shield-kit emblem texture 06513321: 128x128 -> 64x64
+  06513330.obj  gold shield emblem 06513331:        256x256 -> 128x128
+  06513340.obj  gold ring emblem 06513341:          256x256 -> 128x128
+                (LANCZOS 2x downscale, TGA type/bpp/descriptor preserved)
+  06338800.obj  kit ring 06338801 (64x64 RLE)       pristine copy
+  06393400.obj  kit ring 06393401 (64x64 RLE)       pristine copy
+  06394300.obj  kit ring 06394301 (64x64 RLE)       pristine copy
+Meshes, entry ids/names and container tails are unchanged (pristine).
+The Shield-kit ring 06331300.obj (64x64, part 83) and the -50% record scales
+(06331301/302/06348000/06389900/06513320/330/340) stay as they were.
+
+Files-layer part; its name sorts after 78/86 so it overwrites their 8x8
+containers.  No mods/ folder (mod-folders unchanged).  Uninstall restores the
+pristine containers from originals/.
