@@ -18,18 +18,37 @@ m_bUseCharacterMatrix = 0 (world space), so with the ship at speed v the
 distance between two puffs is v * emitTime.  v206 had raised emitTime to
 0.10 / 0.20 s (orig 0.03 / 0.10) and shortened the fade, so at speed the
 puffs no longer overlapped and the trail blinked ("appears and disappears").
-v207 puts the EMISSION RHYTHM back to the original cadence:
+v207 put the EMISSION RHYTHM back to the original cadence (smoke 0.03 s,
+fire 0.10 s).  v208 answers the next feedback ("when HP is a bit above the
+red threshold the smoke is very black ... HP has to drop very low for red to
+appear ... the red is little ... increase the red without weight, optimise
+further especially the black"):
+
+  * RED STARTS EARLIER (objectinfo): the client switches bodies by HP state
+    (ShuttleChild.cpp:16589 CheckDamageBodyCondition: state 2 = HP 5-10%
+    turns on DAMAGE1+DAMAGE2, state 3 = HP <5% also DAMAGE3).  Bodies are
+    mapped by their cond mask (CharacterInfo.cpp:1414, last one wins).  v208
+    changes the cond mask of the gear Damage3 body (smoke + 3 fire) from
+    BODYCON_DAMAGE3 (0x8000) to BODYCON_DAMAGE2 (0x4000) in 468 gear records
+    (07*/08*/10*/12*).  The Damage3 body now takes the place of the
+    smoke-only Damage2 body: red fire appears at HP <10% together with the
+    smoke and never runs alone-without-red; below 5% nothing changes.
+    Record sizes/bodies untouched (only the 8-byte cond field).
+  * MORE RED, LESS WEIGHT: fire size back to the original 8..10, emit every
+    0.07 s, fade 0.40 s -> ~4.8-5.7 live per slot (3 slots); smoke size
+    7..10, fade 0.333 s, ~8-10 live per emitter (1 emitter instead of up to
+    2).  Net effect weight is ~35% below v207 with ~2.2-2.7x more red.
 
   06400153  smoke  06500025.tga (gray smoke, 64->32 RLE), blend SRCCOLOR /
-            INVSRCOLOR (src 3 / dst 4), SPHERE r 2.5, size RANDOM 8..12
-            (orig 10..15), emit every 0.03 s (orig 0.03), pLife 0.5,
-            colorVel -0.05 (fade 0.40 s, orig 0.83), tick 0.01 (orig 0.01),
-            density 6, loop 1  =>  ~13 live puffs per emitter (orig ~28),
+            INVSRCOLOR (src 3 / dst 4), SPHERE r 2.5, size RANDOM 7..10
+            (orig 10..15), emit every 0.03 s (orig 0.03), pLife 0.4,
+            colorVel -0.06 (fade 0.333 s, orig 0.83), tick 0.01 (orig 0.01),
+            density 6, loop 1  =>  ~8-10 live puffs per emitter (orig ~28),
             spacing v * 0.03 = original -> continuous smoke trail.
   06400152  fire   06500049.tga (red-orange fire, 64->32 RLE), additive
-            (2/2 ONE/ONE), SPHERE r 1.0, size RANDOM 6.4..8.0 (orig 8..10),
-            emit every 0.10 s (orig 0.10), colorVel -0.06 (fade 0.333 s,
-            orig 0.51), tick 0.01  =>  ~3.3 live puffs per slot (orig ~5).
+            (2/2 ONE/ONE), SPHERE r 1.0, size RANDOM 8..10 (orig 8..10),
+            emit every 0.07 s (orig 0.10), colorVel -0.05 (fade 0.40 s,
+            orig 0.51), tick 0.01  =>  ~4.8-5.7 live per slot.
   06400775  Damage3 variant of the four 12xxxxxx records above: same timing
             and size as 06400152, keeps its pristine blend ONE/INVSRCCOLOR
             (src 2 / dst 4).  Its pristine texture 06500185.tga (green smoke)
@@ -56,8 +75,8 @@ Texture overrides (container entries in Res-Tex/spreff.tex, pristine source,
 
 The burn slots keep the PRISTINE m_bUseCharacterMatrix = 0 (world space
 particles, no tracking jitter - same as the original).  Original: ~43 live
-particles per set (28 smoke + 15 fire); v207: ~20 (13 + 10) at 0.8x size and
-4x fewer texels per particle.
+particles per set (28 smoke + 15 fire); v208: ~15 (1 smoke emitter ~9 + 3x
+fire ~14) at smaller size and 4x fewer texels per particle.
 
 Mod folder runs after every other mod (44 Z prefix).  Uninstall restores the
-original effectinfo records and spreff textures.
+original effectinfo/objectinfo records and spreff textures.
